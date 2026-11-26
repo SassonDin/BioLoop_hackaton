@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore data center sites and waste heat opportunities in a fictional region.">
+  <title>AI Factory Atlas · BioLoop</title>
+  <link rel="stylesheet" href="./app/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◇</span><div><p>BioLoop</p><h1>AI Factory Atlas</h1></div></div>
+    <span class="demo">Synthetic demo</span>
+  </header>
+  <main class="atlas">
+    <section class="map" id="map" aria-label="Interactive map of the fictional Cedar Basin">
+      <div id="map-surface" class="map-surface">
+        <div id="scene" class="scene">
+          <img class="terrain" src="./data/terrain.svg" alt="">
+          <svg id="zones" class="zones" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+        <div id="markers" class="markers"></div>
+      </div>
+      <fieldset class="layers" id="layers"><legend>Map layers</legend></fieldset>
+      <div class="map-tools" aria-label="Map zoom">
+        <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+        <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+        <button id="reset" type="button" aria-label="Reset map view">⌖</button>
+      </div>
+      <div class="map-note">Cedar Basin <span>· Fictional region</span></div>
+      <p id="map-message" class="map-message" role="alert" hidden></p>
+    </section>
+    <aside id="panel" class="panel" aria-label="Location details" aria-busy="true"></aside>
+  </main>
+  <script type="module" src="./app/main.js"></script>
+</body>
+</html>

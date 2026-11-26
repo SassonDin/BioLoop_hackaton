@@ -1,0 +1,29 @@
+[
+  {
+    "id": "switch-core-nevada",
+    "name": "Switch · Core Campus, Las Vegas",
+    "operator": "Switch",
+    "status": "operating",
+    "layer": "facilities",
+    "state": "32",
+    "coordinates": [-115.207882235187, 36.06153315619],
+    "precision": "Census street-address geocode · campus reference point",
+    "source": "https://www.switch.com/las-vegas/",
+    "locationSource": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=7135%20S%20Decatur%20Blvd%2C%20Las%20Vegas%2C%20NV&benchmark=Public_AR_Current&format=json",
+    "addressSource": "https://files.clarkcountynv.gov/Environmental%20Sustainability/Permitting/Title_V/16304_20250515_PER.pdf",
+    "facilityMw": null
+  },
+  {
+    "id": "switch-citadel-nevada",
+    "name": "Switch · Citadel Campus, Tahoe Reno",
+    "operator": "Switch",
+    "status": "operating",
+    "layer": "facilities",
+    "state": "32",
+    "coordinates": [-119.490440, 39.538120],
+    "precision": "Regulator-published campus reference point",
+    "source": "https://www.switch.com/switch-tahoe-reno-data-center-now-open/",
+    "locationSource": "https://ndep.nv.gov/uploads/documents/NS2024517_Permit_Draft_2.pdf",
+    "facilityMw": null
+  }
+]

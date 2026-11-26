@@ -1,0 +1,17 @@
+{
+  "cedar": {
+    "spirulina": {"status":"eligible","metrics":{"capex":2400000,"heat":0.8,"production":120,"productionUnit":"dry t/yr","opex":210000,"revenue":360000,"heatFraction":0.014}},
+    "solution_mining": {"status":"unknown","reason":"Active mine and heat demand are unverified."},
+    "biofuel": {"status":"ineligible","reason":"This scenario has no available municipal organic waste."},
+    "district_heating": {"status":"eligible","metrics":{"capex":1800000,"heat":2,"production":4200,"productionUnit":"MWhth/yr","opex":85000,"revenue":210000,"heatFraction":0.009}},
+    "desalination": {"status":"ineligible","reason":"This inland scenario has no usable seawater intake."},
+    "biomass_drying": {"status":"unknown","reason":"Available biomass and moisture content are unverified."},
+    "greenhouse": {"status":"eligible","metrics":{"capex":3000000,"heat":0.9,"production":600,"productionUnit":"t/yr","opex":590000,"revenue":900000,"heatFraction":0.011}}
+  },
+  "harbor": {
+    "desalination": {"status":"unknown","reason":"Intake access, brine discharge and demand are unverified."},
+    "district_heating": {"status":"ineligible","reason":"This scenario has no compatible heat customer."}
+  },
+  "north": {"biofuel":{"status":"unknown","reason":"The available organic waste quantity is unverified."}},
+  "west": {"solution_mining":{"status":"ineligible","reason":"This scenario has no active mine within the screening area."}}
+}

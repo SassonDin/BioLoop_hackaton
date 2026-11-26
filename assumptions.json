@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "status": "illustrative unvalidated defaults",
+    "currency": "USD",
+    "base_year": 2026
+  },
+  "grid": {
+    "buffer_km": 5,
+    "pue": 1.15
+  },
+  "thermal": {
+    "supply_c": 60,
+    "return_c": 40,
+    "recovery_fraction": 0.8,
+    "load_fraction": 0.9,
+    "approach_c": 5,
+    "pipe_loss_w_per_m_k_per_line": 0.5,
+    "route_detour_factor": 1.3,
+    "pump_efficiency": 0.7
+  },
+  "economics": {
+    "pipeline_usd_per_route_km": 500000,
+    "contingency_fraction": 0.25,
+    "maintenance_fraction_capex_per_year": 0.03,
+    "electricity_usd_per_mwh": 80,
+    "water_usd_per_m3": 1,
+    "heat_purchase_usd_per_mwh": 0
+  },
+  "sidestreams": {
+    "spirulina": {
+      "pond_screen": {
+        "target_c": 35,
+        "effective_loss_w_m2_k": 20,
+        "reference_delivered_mwth": 15,
+        "reference_supply_c": 60,
+        "provenance": "15 MWth and 60°C are workbook reference inputs, treated as delivered heat for this scenario. The effective loss coefficient is an uncalibrated screening assumption."
+      },
+      "radius_km": 5,
+      "max_slope_pct": 5,
+      "min_solar_kwh_m2_day": 3.5,
+      "yield_dry_t_ha_year": 15,
+      "water_m3_ha_year": 10000,
+      "heat_kw_ha": 100,
+      "target_c": 30,
+      "capex_usd_ha": 300000,
+      "price_usd_dry_t": 3000,
+      "other_opex_usd_dry_t": 1500
+    },
+    "solution_mining": {
+      "radius_km": 15,
+      "sale_fraction_avoided_cost": 0.5,
+      "heater_efficiency": 0.85,
+      "fuel_usd_mwh_input": 40,
+      "exchanger_usd_mw": 150000
+    },
+    "biofuel": {
+      "radius_km": 30,
+      "organic_waste_kg_person_year": 100,
+      "collection_fraction": 0.5,
+      "feedstock_usd_t": 0,
+      "methane_nm3_t": 100,
+      "methane_lhv_kwh_nm3": 9.97,
+      "upgrading_recovery": 0.95,
+      "heat_kwh_t": 100,
+      "target_c": 37,
+      "capex_usd_per_annual_t": 500,
+      "other_opex_usd_t": 40,
+      "fuel_usd_mwh": 70,
+      "digestate_saleable_t_per_feed_t": 0.3,
+      "fertilizer_usd_t": 10
+    },
+    "district_heating": {
+      "radius_km": 10,
+      "heat_mwh_person_year": 4,
+      "tariff_usd_mwh": 50,
+      "heat_pump_cop": 3,
+      "network_capex_usd_mw": 500000,
+      "target_c": 55
+    },
+    "desalination": {
+      "radius_km": 5,
+      "target_c": 50,
+      "thermal_kwh_m3": 150,
+      "electric_kwh_m3": 3,
+      "recovery_fraction": 0.3,
+      "capex_usd_per_m3_day": 3000,
+      "water_sale_usd_m3": 1.5,
+      "other_opex_usd_m3": 0.4
+    },
+    "biomass_drying": {
+      "radius_km": 30,
+      "target_c": 45,
+      "initial_moisture_wet_basis": 0.5,
+      "final_moisture_wet_basis": 0.15,
+      "thermal_kwh_t_water": 1200,
+      "electric_kwh_t_water": 100,
+      "capex_usd_per_annual_wet_t": 150,
+      "service_usd_wet_t": 40,
+      "other_opex_usd_wet_t": 15
+    },
+    "greenhouse": {
+      "radius_km": 5,
+      "max_slope_pct": 5,
+      "target_c": 22,
+      "heat_kw_ha": 300,
+      "water_m3_ha_year": 6000,
+      "yield_t_ha_year": 200,
+      "capex_usd_ha": 1000000,
+      "price_usd_t": 1500,
+      "other_opex_usd_t": 900
+    }
+  }
+}

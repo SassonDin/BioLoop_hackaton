@@ -1,0 +1,8 @@
+# Milestones and acceptance tests
+1. Scaffold map and panel with explicitly synthetic fixtures. Three visible layers only. Seven cards always present. Responsive layout and keyboard selection. No paid API.
+2. Implement normalized adapters and provenance. Verify access to candidate sources; use accessible real datasets and clearly report coverage gaps. Deduplicate campuses, separate planned and built. Unknown capacity remains null. Test overlap and units.
+3. Implement eligibility for seven models. Test each eligible, unavailable and unknown case. Missing records never imply absence unless coverage is adequate. Use route estimates and water access checks.
+4. Implement shared heat and financial functions, then seven sizing models. Validate 1000 m³/h at 20 K ≈ 23.22 MWth; 100 MW facility at PUE 1.25 => 80 MW IT; 10M CAPEX and 2M annual cash => 5 years; negative cash => no payback. Test moisture mass balance, seasonal demand, temperature mismatch, pipeline losses and no double counting. Use explicit nulls for missing quantities.
+5. Connect real data to UI, expose assumptions and source details through expandable panel, verify all displayed values match API. Test no-resource, multiple-resource, overlapping grid zones and missing capacity scenarios. Document limitations.
+6. Review with user before adding optional portfolio optimization, sizing controls or thermal cascading. Refine defaults with literature and vendor quotes.
+Definition of done: reproducible local startup, README instructions, configuration schema validation, unit/integration/UI tests, source inventory, no secret keys, no fake real-world records, documented unresolved decisions.

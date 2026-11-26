@@ -1,0 +1,1445 @@
+{
+  "retrieved": "2026-11-26",
+  "locations": [
+    {
+      "id": "spirulina-zone-2",
+      "kind": "spirulina-candidate",
+      "name": "Los Lunas / Valencia County, NM",
+      "state": "35",
+      "coordinates": [
+        -106.7789,
+        34.8258
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 2,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -106.67822,
+              34.8258
+            ],
+            [
+              -106.72856,
+              34.8787
+            ],
+            [
+              -106.82924,
+              34.8787
+            ],
+            [
+              -106.87958,
+              34.8258
+            ],
+            [
+              -106.82924,
+              34.7729
+            ],
+            [
+              -106.72856,
+              34.7729
+            ],
+            [
+              -106.67822,
+              34.8258
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-3",
+      "kind": "spirulina-candidate",
+      "name": "Abilene (Lancium / Stargate Campus), TX",
+      "state": "48",
+      "coordinates": [
+        -99.7887,
+        32.5022
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 3,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -99.67846,
+              32.5022
+            ],
+            [
+              -99.73358,
+              32.56171
+            ],
+            [
+              -99.84382,
+              32.56171
+            ],
+            [
+              -99.89894,
+              32.5022
+            ],
+            [
+              -99.84382,
+              32.44269
+            ],
+            [
+              -99.73358,
+              32.44269
+            ],
+            [
+              -99.67846,
+              32.5022
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-4",
+      "kind": "spirulina-candidate",
+      "name": "Pryor Creek (MidAmerica Industrial Park), OK",
+      "state": "40",
+      "coordinates": [
+        -95.289,
+        36.2476
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 4,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -95.19293,
+              36.2476
+            ],
+            [
+              -95.24096,
+              36.29719
+            ],
+            [
+              -95.33704,
+              36.29719
+            ],
+            [
+              -95.38507,
+              36.2476
+            ],
+            [
+              -95.33704,
+              36.19801
+            ],
+            [
+              -95.24096,
+              36.19801
+            ],
+            [
+              -95.19293,
+              36.2476
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-5",
+      "kind": "spirulina-candidate",
+      "name": "Tahoe-Reno Industrial Center (TRIC / Fernley), NV",
+      "state": "32",
+      "coordinates": [
+        -119.4604,
+        39.5334
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 5,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -119.35994,
+              39.5334
+            ],
+            [
+              -119.41017,
+              39.58299
+            ],
+            [
+              -119.51063,
+              39.58299
+            ],
+            [
+              -119.56086,
+              39.5334
+            ],
+            [
+              -119.51063,
+              39.48381
+            ],
+            [
+              -119.41017,
+              39.48381
+            ],
+            [
+              -119.35994,
+              39.5334
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-6",
+      "kind": "spirulina-candidate",
+      "name": "Temple / Bell County (I-35 Corridor), TX",
+      "state": "48",
+      "coordinates": [
+        -97.3813,
+        31.1399
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 6,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -97.29078,
+              31.1399
+            ],
+            [
+              -97.33604,
+              31.18949
+            ],
+            [
+              -97.42656,
+              31.18949
+            ],
+            [
+              -97.47182,
+              31.1399
+            ],
+            [
+              -97.42656,
+              31.09031
+            ],
+            [
+              -97.33604,
+              31.09031
+            ],
+            [
+              -97.29078,
+              31.1399
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-7",
+      "kind": "spirulina-candidate",
+      "name": "Cheyenne (High Plains / NorthRange), WY",
+      "state": "56",
+      "coordinates": [
+        -104.757,
+        41.224
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 7,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -104.64712,
+              41.224
+            ],
+            [
+              -104.70206,
+              41.2769
+            ],
+            [
+              -104.81194,
+              41.2769
+            ],
+            [
+              -104.86688,
+              41.224
+            ],
+            [
+              -104.81194,
+              41.1711
+            ],
+            [
+              -104.70206,
+              41.1711
+            ],
+            [
+              -104.64712,
+              41.224
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-8",
+      "kind": "spirulina-candidate",
+      "name": "Papillion / Sarpy County (Omaha Metro), NE",
+      "state": "31",
+      "coordinates": [
+        -96.1405,
+        41.1249
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 8,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.03764,
+              41.1249
+            ],
+            [
+              -96.08907,
+              41.17449
+            ],
+            [
+              -96.19193,
+              41.17449
+            ],
+            [
+              -96.24336,
+              41.1249
+            ],
+            [
+              -96.19193,
+              41.07531
+            ],
+            [
+              -96.08907,
+              41.07531
+            ],
+            [
+              -96.03764,
+              41.1249
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-9",
+      "kind": "spirulina-candidate",
+      "name": "Eagle Mountain / Cedar Valley, UT",
+      "state": "49",
+      "coordinates": [
+        -111.9962,
+        40.3228
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 9,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -111.89458,
+              40.3228
+            ],
+            [
+              -111.94539,
+              40.37239
+            ],
+            [
+              -112.04701,
+              40.37239
+            ],
+            [
+              -112.09782,
+              40.3228
+            ],
+            [
+              -112.04701,
+              40.27321
+            ],
+            [
+              -111.94539,
+              40.27321
+            ],
+            [
+              -111.89458,
+              40.3228
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-10",
+      "kind": "spirulina-candidate",
+      "name": "San Antonio Far West (Castroville / Medina), TX",
+      "state": "48",
+      "coordinates": [
+        -98.875,
+        29.46
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 10,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -98.78008,
+              29.46
+            ],
+            [
+              -98.82754,
+              29.5129
+            ],
+            [
+              -98.92246,
+              29.5129
+            ],
+            [
+              -98.96992,
+              29.46
+            ],
+            [
+              -98.92246,
+              29.4071
+            ],
+            [
+              -98.82754,
+              29.4071
+            ],
+            [
+              -98.78008,
+              29.46
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-11",
+      "kind": "spirulina-candidate",
+      "name": "Santa Teresa / El Paso Borderplex, NM-TX",
+      "state": "35",
+      "coordinates": [
+        -106.695,
+        31.8833
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 11,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -106.59767,
+              31.8833
+            ],
+            [
+              -106.64634,
+              31.9362
+            ],
+            [
+              -106.74366,
+              31.9362
+            ],
+            [
+              -106.79233,
+              31.8833
+            ],
+            [
+              -106.74366,
+              31.8304
+            ],
+            [
+              -106.64634,
+              31.8304
+            ],
+            [
+              -106.59767,
+              31.8833
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-12",
+      "kind": "spirulina-candidate",
+      "name": "Mesa del Sol / Albuquerque South, NM",
+      "state": "35",
+      "coordinates": [
+        -106.63,
+        34.99
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 12,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -106.54804,
+              34.99
+            ],
+            [
+              -106.58902,
+              35.03298
+            ],
+            [
+              -106.67098,
+              35.03298
+            ],
+            [
+              -106.71196,
+              34.99
+            ],
+            [
+              -106.67098,
+              34.94702
+            ],
+            [
+              -106.58902,
+              34.94702
+            ],
+            [
+              -106.54804,
+              34.99
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-13",
+      "kind": "spirulina-candidate",
+      "name": "Midland-Odessa (Permian Basin), TX",
+      "state": "48",
+      "coordinates": [
+        -102.21,
+        31.925
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 13,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -102.08828,
+              31.925
+            ],
+            [
+              -102.14914,
+              31.99113
+            ],
+            [
+              -102.27086,
+              31.99113
+            ],
+            [
+              -102.33172,
+              31.925
+            ],
+            [
+              -102.27086,
+              31.85887
+            ],
+            [
+              -102.14914,
+              31.85887
+            ],
+            [
+              -102.08828,
+              31.925
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-14",
+      "kind": "spirulina-candidate",
+      "name": "West Valley (Goodyear / Buckeye), AZ",
+      "state": "04",
+      "coordinates": [
+        -112.4578,
+        33.5185
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 14,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -112.35867,
+              33.5185
+            ],
+            [
+              -112.40824,
+              33.5714
+            ],
+            [
+              -112.50736,
+              33.5714
+            ],
+            [
+              -112.55693,
+              33.5185
+            ],
+            [
+              -112.50736,
+              33.4656
+            ],
+            [
+              -112.40824,
+              33.4656
+            ],
+            [
+              -112.35867,
+              33.5185
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-15",
+      "kind": "spirulina-candidate",
+      "name": "Midlothian / Ellis County (DFW South), TX",
+      "state": "48",
+      "coordinates": [
+        -97.0104,
+        32.4754
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 15,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -96.91856,
+              32.4754
+            ],
+            [
+              -96.96448,
+              32.52499
+            ],
+            [
+              -97.05632,
+              32.52499
+            ],
+            [
+              -97.10224,
+              32.4754
+            ],
+            [
+              -97.05632,
+              32.42581
+            ],
+            [
+              -96.96448,
+              32.42581
+            ],
+            [
+              -96.91856,
+              32.4754
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-16",
+      "kind": "spirulina-candidate",
+      "name": "Social Circle (Stanton Springs / Atlanta East), GA",
+      "state": "13",
+      "coordinates": [
+        -83.7062,
+        33.6008
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 16,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -83.61938,
+              33.6008
+            ],
+            [
+              -83.66279,
+              33.64709
+            ],
+            [
+              -83.74961,
+              33.64709
+            ],
+            [
+              -83.79302,
+              33.6008
+            ],
+            [
+              -83.74961,
+              33.55451
+            ],
+            [
+              -83.66279,
+              33.55451
+            ],
+            [
+              -83.61938,
+              33.6008
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-17",
+      "kind": "spirulina-candidate",
+      "name": "Casa Grande / Pinal County Corridor, AZ",
+      "state": "04",
+      "coordinates": [
+        -111.8754,
+        32.8872
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 17,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -111.76468,
+              32.8872
+            ],
+            [
+              -111.82004,
+              32.94671
+            ],
+            [
+              -111.93076,
+              32.94671
+            ],
+            [
+              -111.98612,
+              32.8872
+            ],
+            [
+              -111.93076,
+              32.82769
+            ],
+            [
+              -111.82004,
+              32.82769
+            ],
+            [
+              -111.76468,
+              32.8872
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-18",
+      "kind": "spirulina-candidate",
+      "name": "North Las Vegas (Apex Industrial Park), NV",
+      "state": "32",
+      "coordinates": [
+        -114.928,
+        36.329
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 18,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -114.83824,
+              36.329
+            ],
+            [
+              -114.88312,
+              36.37529
+            ],
+            [
+              -114.97288,
+              36.37529
+            ],
+            [
+              -115.01776,
+              36.329
+            ],
+            [
+              -114.97288,
+              36.28271
+            ],
+            [
+              -114.88312,
+              36.28271
+            ],
+            [
+              -114.83824,
+              36.329
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-19",
+      "kind": "spirulina-candidate",
+      "name": "Lakeland / Polk County (I-4 Corridor), FL",
+      "state": "12",
+      "coordinates": [
+        -81.95,
+        28.05
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 19,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -81.85636,
+              28.05
+            ],
+            [
+              -81.90318,
+              28.1029
+            ],
+            [
+              -81.99682,
+              28.1029
+            ],
+            [
+              -82.04364,
+              28.05
+            ],
+            [
+              -81.99682,
+              27.9971
+            ],
+            [
+              -81.90318,
+              27.9971
+            ],
+            [
+              -81.85636,
+              28.05
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-20",
+      "kind": "spirulina-candidate",
+      "name": "Imperial Valley (Calipatria / Brawley), CA",
+      "state": "06",
+      "coordinates": [
+        -115.5117,
+        33.1656
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 20,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -115.4068,
+              33.1656
+            ],
+            [
+              -115.45925,
+              33.22181
+            ],
+            [
+              -115.56415,
+              33.22181
+            ],
+            [
+              -115.6166,
+              33.1656
+            ],
+            [
+              -115.56415,
+              33.10939
+            ],
+            [
+              -115.45925,
+              33.10939
+            ],
+            [
+              -115.4068,
+              33.1656
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-21",
+      "kind": "spirulina-candidate",
+      "name": "Bakersfield / Western Kern County, CA",
+      "state": "06",
+      "coordinates": [
+        -118.9931,
+        35.3299
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 21,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -118.87914,
+              35.3299
+            ],
+            [
+              -118.93612,
+              35.38941
+            ],
+            [
+              -119.05008,
+              35.38941
+            ],
+            [
+              -119.10706,
+              35.3299
+            ],
+            [
+              -119.05008,
+              35.27039
+            ],
+            [
+              -118.93612,
+              35.27039
+            ],
+            [
+              -118.87914,
+              35.3299
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-22",
+      "kind": "spirulina-candidate",
+      "name": "Fresno-Madera (San Joaquin Valley), CA",
+      "state": "06",
+      "coordinates": [
+        -120.35,
+        36.8
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 22,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -120.23389,
+              36.8
+            ],
+            [
+              -120.29194,
+              36.85951
+            ],
+            [
+              -120.40806,
+              36.85951
+            ],
+            [
+              -120.46611,
+              36.8
+            ],
+            [
+              -120.40806,
+              36.74049
+            ],
+            [
+              -120.29194,
+              36.74049
+            ],
+            [
+              -120.23389,
+              36.8
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-zone-23",
+      "kind": "spirulina-candidate",
+      "name": "Kona / NELHA (Keahole Point), HI",
+      "state": "15",
+      "coordinates": [
+        -156.046,
+        19.732
+      ],
+      "precision": "Workbook candidate centroid",
+      "workbookRow": 23,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -156.02624,
+              19.732
+            ],
+            [
+              -156.03612,
+              19.7439
+            ],
+            [
+              -156.05588,
+              19.7439
+            ],
+            [
+              -156.06576,
+              19.732
+            ],
+            [
+              -156.05588,
+              19.7201
+            ],
+            [
+              -156.03612,
+              19.7201
+            ],
+            [
+              -156.02624,
+              19.732
+            ]
+          ]
+        ]
+      },
+      "referenceHeatMw": 15,
+      "referenceSupplyC": 60
+    },
+    {
+      "id": "spirulina-farm-earthrise",
+      "kind": "spirulina-farm",
+      "name": "Earthrise · Calipatria, California",
+      "state": "06",
+      "coordinates": [
+        -115.51676944444445,
+        33.16569444444444
+      ],
+      "source": "https://ceqanet.lci.ca.gov/2017061058",
+      "precision": "California project-site reference point"
+    },
+    {
+      "id": "spirulina-farm-cyanotech",
+      "kind": "spirulina-farm",
+      "name": "Cyanotech · Keahole Point, Hawaii",
+      "state": "15",
+      "coordinates": [
+        -156.046,
+        19.732
+      ],
+      "source": "https://www.cyanotech.com/spirulina/",
+      "precision": "Keahole Point workbook reference point"
+    },
+    {
+      "id": "spirulina-farm-apogee",
+      "kind": "spirulina-farm",
+      "name": "Apogee Spirulina · Santa Fe, New Mexico",
+      "state": "35",
+      "coordinates": [
+        -105.94,
+        35.69
+      ],
+      "source": "https://www.co.santa-fe.nm.us/profiles/apogee-spirulina",
+      "precision": "Santa Fe area reference point"
+    },
+    {
+      "id": "spirulina-farm-oasia",
+      "kind": "spirulina-farm",
+      "name": "Oasia Farms · California Central Coast",
+      "state": "06",
+      "coordinates": [
+        -120.48,
+        35.04
+      ],
+      "source": "https://oasiafarms.com/pages/who-we-are",
+      "precision": "Nipomo area reference point; farm parcel unverified"
+    }
+  ],
+  "climate": {
+    "spirulina-zone-2": {
+      "ambientC": 13.72,
+      "solar": 5.6573,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-106.7789&latitude=34.8258&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-3": {
+      "ambientC": 18.08,
+      "solar": 5.0986,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-99.7887&latitude=32.5022&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-4": {
+      "ambientC": 15.3,
+      "solar": 4.4803,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-95.289&latitude=36.2476&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-5": {
+      "ambientC": 11.26,
+      "solar": 5.2282,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-119.4604&latitude=39.5334&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-6": {
+      "ambientC": 19.78,
+      "solar": 4.8137,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-97.3813&latitude=31.1399&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-7": {
+      "ambientC": 8.23,
+      "solar": 4.5727,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-104.757&latitude=41.224&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-8": {
+      "ambientC": 10.97,
+      "solar": 4.1942,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-96.1405&latitude=41.1249&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-9": {
+      "ambientC": 9.31,
+      "solar": 4.8036,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-111.9962&latitude=40.3228&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-10": {
+      "ambientC": 20.55,
+      "solar": 4.8389,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-98.875&latitude=29.46&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-11": {
+      "ambientC": 17.68,
+      "solar": 5.8987,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-106.695&latitude=31.8833&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-12": {
+      "ambientC": 13.72,
+      "solar": 5.6573,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-106.63&latitude=34.99&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-13": {
+      "ambientC": 18.03,
+      "solar": 5.5788,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-102.21&latitude=31.925&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-14": {
+      "ambientC": 22.85,
+      "solar": 5.8476,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-112.4578&latitude=33.5185&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-15": {
+      "ambientC": 18.93,
+      "solar": 4.8382,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-97.0104&latitude=32.4754&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-16": {
+      "ambientC": 17.03,
+      "solar": 4.5617,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-83.7062&latitude=33.6008&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-17": {
+      "ambientC": 22.58,
+      "solar": 5.8802,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-111.8754&latitude=32.8872&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-18": {
+      "ambientC": 16.99,
+      "solar": 5.6434,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-114.928&latitude=36.329&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-19": {
+      "ambientC": 22.34,
+      "solar": 4.8708,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-81.95&latitude=28.05&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-20": {
+      "ambientC": 23.78,
+      "solar": 5.9282,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-115.5117&latitude=33.1656&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-21": {
+      "ambientC": 16.52,
+      "solar": 5.6095,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-118.9931&latitude=35.3299&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-22": {
+      "ambientC": 17.61,
+      "solar": 5.5198,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-120.35&latitude=36.8&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-zone-23": {
+      "ambientC": 25.23,
+      "solar": 5.9436,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-156.046&latitude=19.732&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-farm-earthrise": {
+      "ambientC": 23.78,
+      "solar": 5.9282,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-115.51676944444445&latitude=33.16569444444444&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-farm-cyanotech": {
+      "ambientC": 25.23,
+      "solar": 5.9436,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-156.046&latitude=19.732&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-farm-apogee": {
+      "ambientC": 11.5,
+      "solar": 5.4336,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-105.94&latitude=35.69&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "spirulina-farm-oasia": {
+      "ambientC": 15.19,
+      "solar": 5.5387,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-120.48&latitude=35.04&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-berkeley-county-south-carolina": {
+      "ambientC": 19.02,
+      "solar": 4.6188,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-79.953655&latitude=33.2077&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-columbus-ohio": {
+      "ambientC": 11.01,
+      "solar": 3.924,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-82.984882&latitude=39.983938&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-council-bluffs-iowa": {
+      "ambientC": 10.82,
+      "solar": 4.1628,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-95.853163&latitude=41.235987&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-douglas-county-georgia": {
+      "ambientC": 16.51,
+      "solar": 4.5134,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-84.767314&latitude=33.701242&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-fort-wayne-indiana": {
+      "ambientC": 10.32,
+      "solar": 3.821,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-85.142791&latitude=41.088193&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-henderson-nevada": {
+      "ambientC": 19.89,
+      "solar": 5.611,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-115.0268&latitude=36.008958&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-jackson-county-alabama": {
+      "ambientC": 15.26,
+      "solar": 4.4148,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-85.980056&latitude=34.764114&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-lancaster-ohio": {
+      "ambientC": 11.73,
+      "solar": 3.924,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-82.605246&latitude=39.725228&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-lenoir-north-carolina": {
+      "ambientC": 13.89,
+      "solar": 4.4407,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-81.524827&latitude=35.907679&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-lincoln-nebraska": {
+      "ambientC": 10.94,
+      "solar": 4.3054,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-96.674856&latitude=40.810284&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-loudoun-county-virginia": {
+      "ambientC": 12.75,
+      "solar": 3.9775,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-77.638898&latitude=39.0812&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-mesa-arizona": {
+      "ambientC": 22.35,
+      "solar": 5.8015,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-111.716487&latitude=33.400626&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-midlothian-texas": {
+      "ambientC": 18.93,
+      "solar": 4.8382,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-97.0104&latitude=32.4754&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-montgomery-county-tennessee": {
+      "ambientC": 14.48,
+      "solar": 4.2478,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-87.380887&latitude=36.500354&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-new-albany-ohio": {
+      "ambientC": 11.05,
+      "solar": 3.8618,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-82.776349&latitude=40.09&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-omaha-nebraska": {
+      "ambientC": 10.45,
+      "solar": 4.1942,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-96.053475&latitude=41.262705&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-papillion-nebraska": {
+      "ambientC": 10.97,
+      "solar": 4.1942,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-96.078088&latitude=41.143374&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-prince-william-county-virginia": {
+      "ambientC": 13.4,
+      "solar": 4.1196,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-77.479579&latitude=38.701119&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-pryor-mayes-county-oklahoma": {
+      "ambientC": 14.87,
+      "solar": 4.4803,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-95.235638&latitude=36.303804&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-red-oak-texas": {
+      "ambientC": 18.93,
+      "solar": 4.7086,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-96.78398&latitude=32.509552&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-storey-county-nevada": {
+      "ambientC": 11.26,
+      "solar": 5.2282,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-119.524646&latitude=39.438385&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-the-dalles-oregon": {
+      "ambientC": 8.42,
+      "solar": 4.205,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-121.152411&latitude=45.598386&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "google-the-lowcountry-south-carolina": {
+      "ambientC": 19.02,
+      "solar": 4.644,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-80.013185&latitude=33.1586469&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "switch-citadel-nevada": {
+      "ambientC": 11.26,
+      "solar": 5.2282,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-119.49044&latitude=39.53812&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    },
+    "switch-core-nevada": {
+      "ambientC": 19.89,
+      "solar": 5.611,
+      "source": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CALLSKY_SFC_SW_DWN&community=RE&longitude=-115.207882235187&latitude=36.06153315619&format=JSON",
+      "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+    }
+  },
+  "shortlistedFacilities": [
+    "google-berkeley-county-south-carolina",
+    "google-douglas-county-georgia",
+    "google-lenoir-north-carolina",
+    "google-mesa-arizona"
+  ]
+}

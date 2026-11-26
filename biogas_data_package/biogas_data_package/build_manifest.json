@@ -1,0 +1,59 @@
+{
+  "built_at_utc": "2026-11-26T19:01:29Z",
+  "endpoints": {
+    "arcgis:efom_food_mfg": {
+      "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Generators_Map_3_1/FeatureServer/70/query",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T20:53:57"
+    },
+    "AgSTAR xlsx": {
+      "url": "https://www.epa.gov/sites/default/files/2020-10/agstar-livestock-ad-database.xlsx",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T20:53:58"
+    },
+    "LMOP xlsx": {
+      "url": "https://www.epa.gov/system/files/documents/2024-09/lmopcompositedata.xlsx",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T20:54:00"
+    },
+    "Census gazetteer places": {
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_place_national.zip",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T20:54:01"
+    },
+    "Census gazetteer counties": {
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_counties_national.zip",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T20:54:02"
+    }
+  },
+  "filters": {
+    "efom": {
+      "no_estimate": 4267,
+      "excluded_naics": 17406,
+      "small": 20981,
+      "corporate_artifact": 24,
+      "bad_geo_or_state": 2,
+      "duplicate_site": 81
+    },
+    "agstar": {
+      "research": 5,
+      "no_volume": 25,
+      "no_location": 6,
+      "other_state": 0
+    }
+  },
+  "known_limitations": [
+    "Probed and rejected: geopub.epa.gov/arcgis/rest/services/Generators_Map_3_1 returns HTTP 404 'Service not found'; the canonical EPA_GEO ArcGIS Online host (services.arcgis.com/cJ9YHowT8TU7DUyn) is used instead.",
+    "AgSTAR publishes no coordinates; farm/digester locations are Census place/county centroids (see location_precision, location_uncertainty_km).",
+    "Livestock generators cover only AgSTAR-listed operations: no national public CAFO dataset with head counts exists, so CAFOs without digesters are NOT included.",
+    "EFOM volumes are EPA modeled estimates (employee-based), not metered waste; corporate-wide artifacts above 250,000 t/yr were removed.",
+    "AgSTAR file at the EPA URL is the most recent published xlsx; check the EPA page for newer releases.",
+    "Policy values, economics and engineering factors are curated estimates, not live market data."
+  ]
+}

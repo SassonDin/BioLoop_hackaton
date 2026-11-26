@@ -1,0 +1,45 @@
+.us-map { display: flex; flex-direction: column; background: radial-gradient(ellipse at 60% 45%, #214842, #122725 72%); }
+.map-toolbar { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 16px; background: #142421; }
+.map-toolbar button, .map-toolbar select { color: inherit; background: #253c34; border: 1px solid #55746a; border-radius: 6px; padding: 7px 9px; font: inherit; }
+.map-toolbar button { cursor: pointer; }
+#hovered { font-weight: 700; color: var(--gold); }
+.us-viewport { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+#us-shapes { width: 100%; height: 100%; display: block; }
+.state-shape { fill: #2e5141; stroke: #8da290; stroke-width: 1; fill-rule: evenodd; }
+.state-shape[role="button"] { cursor: pointer; }
+.state-shape:hover, .state-shape:focus-visible { fill: #8b7543; stroke: #fff1b4; stroke-width: 2; outline: none; }
+.state-shape.zoomed { fill: #385c47; stroke: #d1ddbc; stroke-width: 1.4; }
+.map-inset { fill: var(--muted); font: 12px "Segoe UI", sans-serif; pointer-events: none; }
+.map-credit { color: var(--muted); padding: 8px 12px; font-size: .76rem; }
+.map-credit a, .source a, .checks a { color: var(--blue); }
+.us-panel-title { margin: 8px 0; }
+.checks { display: grid; gap: 9px; padding: 10px; font-size: .85rem; }
+.checks dd { color: var(--muted); margin-top: 3px; }
+@media (max-width: 760px) { .us-map { height: max(410px, 65dvh); } }
+.pin-leader { stroke: var(--mint); stroke-width: 1; pointer-events: none; }
+#us-shapes[hidden], #us-markers[hidden], #google-map[hidden], #google-setup[hidden] { display: none; }
+#google-map { position: absolute; inset: 0; }
+#google-setup { padding: 9px 14px; background: #142421; border-top: 1px solid var(--line); }
+#google-setup p { margin: 0 0 6px; }
+#google-setup label { font-size: .85rem; }
+#google-setup input, #google-setup button { color: inherit; background: #253c34; border: 1px solid #55746a; border-radius: 6px; padding: 5px 8px; font: inherit; }
+#google-setup input { max-width: 48%; }
+#google-setup a { color: var(--blue); margin-left: 6px; font-size: .82rem; }
+#google-setup .remember-google { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.google-facility-pin { color: #a1dfb7; background: #1b302b; display: grid; place-items: center; width: 35px; height: 35px; border: 2px solid currentColor; border-radius: 8px; box-shadow: 0 2px 7px #13221f99; }
+.google-facility-pin.selected { color: #efd391; }
+.google-facility-pin svg { width: 19px; height: 19px; }
+.spirulina-farm { color: #7adfd0; }
+.spirulina-candidate { color: #edca81; }
+.pin.spirulina-candidate, .google-facility-pin.spirulina-candidate { border-style: dashed; }
+.spirulina-boundary { fill: #edca8133; stroke: #edca81; stroke-width: 2; pointer-events: none; }
+.card.spirulina-screen .status { color: #a1dfb7; }
+.pond-model, .pond-zones { padding: 10px; border-top: 1px solid var(--line); }
+.pond-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.pond-fields label { display: grid; gap: 4px; color: var(--muted); font-size: .8rem; }
+.pond-fields input, .pond-zones button { width: 100%; background: #142421; color: #edf0e6; border: 1px solid #55746a; border-radius: 5px; padding: 6px; font: inherit; }
+.pond-zones button { margin-top: 6px; text-align: left; cursor: pointer; }
+.pond-result { display: block; margin-top: 8px; color: var(--gold); font-weight: 700; }
+.pond-flow { margin: 10px 0; padding: 6px; border: 1px solid var(--line); border-radius: 6px; }
+.pond-flow summary { padding: 4px; font-size: .85rem; }
+.pond-flow button { margin-top: 8px; color: inherit; background: #253c34; border: 1px solid #55746a; border-radius: 6px; padding: 5px 8px; cursor: pointer; }

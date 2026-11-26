@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Factory Atlas · BioLoop</title>
+  <link rel="stylesheet" href="./app/styles.css">
+  <link rel="stylesheet" href="./app/us-map.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◇</span><div><p>BioLoop</p><h1>AI Factory Atlas</h1></div></div>
+    <a class="demo" href="./demo.html">Synthetic demo</a>
+  </header>
+  <main class="atlas us-atlas">
+    <section class="map us-map" aria-label="United States map">
+      <div class="map-toolbar">
+        <button id="back" type="button" hidden>United States</button>
+        <label for="state-picker">State</label>
+        <select id="state-picker"><option value="">Choose a state</option></select>
+        <span id="hovered" aria-hidden="true"></span>
+        <button id="forget-google-key" type="button" hidden>Forget Google Maps key</button>
+      </div>
+      <div id="us-viewport" class="us-viewport">
+        <svg id="us-shapes" aria-label="State boundaries"></svg>
+        <div id="us-markers" class="markers"></div>
+        <div id="google-map" aria-label="Google Maps showing operating data centers" hidden></div>
+      </div>
+      <form id="google-setup" hidden>
+        <p id="google-status" role="status">Outline map. Connect Google Maps for the detailed basemap.</p>
+        <label for="google-key">Google Maps browser key</label>
+        <input id="google-key" type="password" autocomplete="off" spellcheck="false" required>
+        <button type="submit">Connect</button>
+        <button id="retry-google" type="button" hidden>Retry saved key</button>
+        <a href="https://developers.google.com/maps/documentation/javascript/demo-key" target="_blank" rel="noopener">Get a demo key</a>
+        <label class="remember-google"><input id="remember-google" type="checkbox"> Remember on this browser</label>
+      </form>
+      <p class="map-credit"><a href="https://github.com/topojson/us-atlas">U.S. Census boundaries via U.S. Atlas</a></p>
+    </section>
+    <aside id="panel" class="panel" aria-label="Location details" aria-live="polite"></aside>
+  </main>
+  <script type="module" src="./app/us-map.js"></script>
+</body>
+</html>
