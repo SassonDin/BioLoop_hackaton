@@ -1,15 +1,18 @@
 import { OPTIONS } from './evaluation.js';
 import { createFacilityMap, loadGoogleMaps, localGoogleKey, savedGoogleKey, saveGoogleKey } from './google-map.js';
-import { REQUIRED_EVIDENCE, spirulinaScreen } from './evidence.js';
+import { spirulinaScreen } from './evidence.js';
 import { icon } from './icons.js';
 import { pinPositions, statePath, stateProjection, stateRings } from './states.js';
 import { distanceKm } from './geography.js';
 import { pondPanel } from './spirulina-panel.js';
+import { industrialPanel, markerGlyph } from './industrial-heat.js';
 
 const svg = document.querySelector('#us-shapes');
 const viewport = document.querySelector('#us-viewport');
 const markerBox = document.querySelector('#us-markers');
 const picker = document.querySelector('#state-picker');
+const biogasLayer = document.querySelector('#biogas-layer');
+const showBiogas = document.querySelector('#show-biogas');
 const back = document.querySelector('#back');
 const hover = document.querySelector('#hovered');
 const panel = document.querySelector('#panel');
@@ -41,7 +44,7 @@ async function json(path) {
   return response.json();
 }
 
-function opportunities(site, evidence, config, spirulina, chooseSite) {
+function opportunities(site, evidence, config, spirulina, chooseSite, heatSource) {
   const area = el('section', '', 'opportunities');
   if (!site.kind) area.append(el('h3', 'Waste heat opportunities'));
   const cards = el('div', '', 'cards');
@@ -52,25 +55,33 @@ function opportunities(site, evidence, config, spirulina, chooseSite) {
       ? spirulinaScreen(config.sidestreams.spirulina, climate?.solar ?? evidence?.solar, site.precision,
         climate?.source ?? evidence?.solarSource, evidence?.water?.length)
       : null;
-    const solarPass = (climate?.solar ?? evidence?.solar) >= config.sidestreams.spirulina.min_solar_kwh_m2_day;
-    const status = id !== 'spirulina' ? 'Insufficient data' : site.kind === 'spirulina-farm' ? 'Documented farm'
-      : solarPass ? 'Available to screen' : screening.status === 'ineligible' ? 'Ineligible' : 'Insufficient data';
-    const card = el(screening ? 'details' : 'article', '', `card ${solarPass && screening ? 'spirulina-screen' : screening?.status ?? 'unknown'}`);
-    const summary = el(screening ? 'summary' : 'div', '', 'card-summary');
+    const active = screening && (screening.solarPass || site.kind === 'spirulina-farm');
+    const card = el(active ? 'details' : 'article', '', `card ${active ? 'spirulina-screen' : 'inactive-option'}`);
+    if (!active) card.setAttribute('aria-disabled', 'true');
+    const summary = el(active ? 'summary' : 'div', '', 'card-summary');
     const marker = el('span', '', 'card-icon');
     marker.innerHTML = icon(glyph);
     const title = el('div', '', 'card-title');
-    title.append(el('h4', name), el('span', status, 'status'));
+    title.append(el('h4', name));
+    if (active) title.append(el('span', site.kind === 'spirulina-farm' ? 'Documented farm' : 'Available to screen', 'status'));
     summary.append(marker, title);
     card.append(summary);
-    if (screening) {
+    if (active) {
       card.open = true;
       const checks = el('dl', '', 'checks');
-      for (const [label, value, source] of screening.checks) {
-        const row = el('div');
-        const description = el('dd', value);
-        if (source) description.append(' ', link('NASA POWER', source));
-        row.append(el('dt', label), description);
+      for (const { label, glyph: checkIcon, value, unit, note, source, muted } of screening.checks) {
+        const row = el('div', '', muted ? 'check-tile muted' : 'check-tile');
+        const heading = el('dt');
+        const symbol = el('span', '', 'check-icon');
+        symbol.innerHTML = icon(checkIcon);
+        heading.append(symbol, source ? link(label, source) : label);
+        const description = el('dd');
+        if (value != null) {
+          description.append(el('strong', String(value), 'check-value'));
+          if (unit) description.append(el('span', unit, 'check-unit'));
+        }
+        if (note) description.append(el('span', note, 'check-note'));
+        row.append(heading, description);
         checks.append(row);
       }
       card.append(checks);
@@ -83,19 +94,27 @@ function opportunities(site, evidence, config, spirulina, chooseSite) {
           const zones = el('div', '', 'pond-zones');
           zones.append(el('h4', 'Nearby candidate zones'));
           for (const { zone, km } of nearby) {
-            const button = el('button', `${zone.name} · ${km.toFixed(1)} km straight line`);
+            const button = el('button', `${zone.name} · ${km.toFixed(2)} km straight line`);
             button.type = 'button';
-            button.addEventListener('click', () => chooseSite(zone));
+            button.addEventListener('click', () => chooseSite(zone, site));
             zones.append(button);
           }
           card.append(zones);
         }
       }
+      if (site.kind === 'spirulina-candidate' && heatSource) {
+        const distance = distanceKm(heatSource.coordinates, site.coordinates);
+        const connection = el('div', '', 'pond-zones');
+        connection.append(el('h4', 'Heat connection'),
+          el('p', heatSource.name, 'source'),
+          el('strong', `${distance.toFixed(2)} km`),
+          el('span', ' straight line', 'source'),
+          el('p', 'Reference points. Pipe route and heat delivery unverified.', 'source'));
+        card.append(connection);
+      }
       card.append(pondPanel({
         el, link, site, climate, config: config.sidestreams.spirulina, approachC: config.thermal.approach_c,
       }));
-    } else {
-      card.append(el('p', REQUIRED_EVIDENCE[id], 'reason'));
     }
     cards.append(card);
   }
@@ -104,9 +123,11 @@ function opportunities(site, evidence, config, spirulina, chooseSite) {
 }
 
 async function start() {
-  const [topology, data, config, spirulina, configuredKey] = await Promise.all([
+  const [topology, data, config, spirulina, industrial, biogas, configuredKey] = await Promise.all([
     json('./data/us-states.topojson'), json('./data/us-sites.json'), json('./assumptions.json'),
     json('./data/spirulina-atlas.json'),
+    json('./data/industrial-heat-atlas.json'),
+    json('./data/biogas-atlas.json'),
     localGoogleKey().catch(() => {
       googleStatus.textContent = 'Outline map. Check google-maps.local.json or enter a browser key below.';
       return '';
@@ -118,12 +139,21 @@ async function start() {
     if (site.status === 'operating') byState.get(site.state)?.push(site);
   }
   for (const site of spirulina.locations) byState.get(site.state)?.push(site);
+  for (const site of industrial.locations) byState.get(site.state)?.push(site);
+  const biogasByState = Map.groupBy(biogas, ({ state }) => state);
+  const heatFacilities = [...data.sites, ...industrial.locations.filter(({ kind }) => kind === 'district-data-center')];
+  const industrialIds = new Set(industrial.locations.map(({ id }) => id));
   const lower = states.filter(({ id }) => id !== '02' && id !== '15');
   const originFor = (id) => id === '02' ? -150 : id === '15' ? -155 : -96;
   let googleMap;
   let googleError;
   let googleLoading = false;
   let attemptedKey = '';
+
+  function visibleSites() {
+    const sites = byState.get(state.id);
+    return showBiogas.checked ? [...sites, ...(biogasByState.get(state.id) ?? [])] : sites;
+  }
 
   function showMap() {
     const enabled = Boolean(state && googleMap && !googleError);
@@ -133,7 +163,7 @@ async function start() {
     retryGoogle.hidden = !googleError || !(savedGoogleKey() || configuredKey);
     svg.hidden = enabled;
     markerBox.hidden = enabled;
-    if (enabled) googleMap.show(state, byState.get(state.id), selected);
+    if (enabled) googleMap.show(state, visibleSites(), selected);
     else draw();
   }
 
@@ -160,9 +190,11 @@ async function start() {
   }
   let state;
   let selected;
+  let linkedHeatSource;
 
-  function chooseSite(site) {
+  function chooseSite(site, heatSource = undefined) {
     if (site.state !== state.id) chooseState(site.state);
+    linkedHeatSource = heatSource;
     selected = site;
     if (!googleContainer.hidden) googleMap.select(site);
     else draw();
@@ -176,32 +208,45 @@ async function start() {
     overview.append(heading);
     const blocks = [overview];
     if (selected) {
-      overview.append(el('p', selected.precision, 'source'));
-      if (!selected.kind) {
-        overview.append(el('p', `Operating location · ${selected.operator}`, 'source'));
-        overview.append(el('p', `Facility electrical capacity: ${selected.facilityMw == null ? 'unknown' : selected.facilityMw + ' MW'}`, 'source'));
-        if (spirulina.shortlistedFacilities.includes(selected.id)) {
-          overview.append(el('p', 'Additional Spirulina screening lead from the site audit.', 'source'));
-        }
+      overview.classList.add('selected-location');
+      if (selected.kind === 'biogas-site') {
+        const card = el('section', '', 'card industrial-heat-card');
+        const roles = { waste_generator: 'Waste generator', upgrader_or_offtaker: 'Upgrader or offtake lead', upgrader: 'Upgrader lead' };
+        card.append(el('h3', 'Biogas screening lead'),
+          el('p', selected.roles.map((role) => roles[role.trim()] ?? role.replaceAll('_', ' ')).join(' · '), 'source'),
+          el('p', selected.precision, 'source'),
+          el('p', 'Available feedstock, third-party offtake and data center heat delivery are unverified.', 'source'),
+          link('EPA source', selected.source));
+        blocks.push(card);
+      } else if (industrialIds.has(selected.id)) {
+        blocks.push(industrialPanel(selected, industrial, heatFacilities, { el, link }));
       } else {
-        overview.append(el('p', selected.kind === 'spirulina-farm' ? 'Documented Spirulina farm benchmark'
-          : `Spirulina candidate zone · workbook row ${selected.workbookRow}`, 'source'));
+        if (selected.kind) {
+          overview.append(el('p', selected.kind === 'spirulina-farm' ? 'Farm benchmark' : 'Candidate zone', 'source'));
+          if (selected.source) overview.append(link('Farm source', selected.source));
+        }
+        let heatSource = linkedHeatSource;
+        if (!heatSource && selected.kind === 'spirulina-candidate') {
+          const operating = data.sites.filter(({ status }) => status === 'operating');
+          heatSource = operating.reduce((closest, facility) => !closest
+            || distanceKm(facility.coordinates, selected.coordinates) < distanceKm(closest.coordinates, selected.coordinates)
+            ? facility : closest, undefined);
+        }
+        blocks.push(opportunities(selected, data.evidence[selected.id], config, spirulina, chooseSite, heatSource));
       }
-      if (selected.source) overview.append(link(selected.kind ? 'Farm source' : 'Facility source', selected.source));
-      if (selected.locationSource) overview.append(' · ', link('Location source', selected.locationSource));
-      blocks.push(opportunities(selected, data.evidence[selected.id], config, spirulina, chooseSite));
     } else if (state) {
       const sites = byState.get(state.id);
-      const facilities = sites.filter((site) => !site.kind).length;
+      const facilities = sites.filter((site) => !site.kind || site.kind === 'district-data-center').length;
       const farms = sites.filter((site) => site.kind === 'spirulina-farm').length;
-      const zones = sites.length - facilities - farms;
-      overview.append(el('p', `${facilities} data centers · ${farms} Spirulina farms · ${zones} candidate zones`, 'source'));
-      if (sites.length) overview.append(el('p', 'Select a server or Spirulina icon for details.', 'source'));
+      const zones = sites.filter((site) => site.kind === 'spirulina-candidate').length;
+      const industrialSites = sites.length - facilities - farms - zones;
+      overview.append(el('p', `${facilities} data centers · ${farms} Spirulina farms · ${zones} pond zones · ${industrialSites} industrial sites`, 'source'));
+      if (showBiogas.checked) overview.append(el('p', `${biogasByState.get(state.id)?.length ?? 0} mapped biogas screening leads`, 'source'));
+      if (sites.length) overview.append(el('p', 'Select a map icon for details.', 'source'));
       overview.append(el('p', 'Inventory coverage is partial.', 'source'));
     } else {
-      overview.append(el('p', 'Select a state to see its map and sourced operating data center locations.', 'source'));
+      overview.append(el('p', 'Select a state to explore data centers and heat reuse sites.', 'source'));
     }
-    overview.append(el('p', `Source snapshot retrieved ${data.retrieved}.`, 'source'));
     panel.replaceChildren(...blocks);
     panel.scrollTop = 0;
     if (moveFocus) heading.focus();
@@ -211,8 +256,10 @@ async function start() {
     state = states.find((entry) => entry.id === id);
     picker.value = state?.id ?? '';
     back.hidden = !state;
+    biogasLayer.hidden = !state;
     hover.textContent = '';
     selected = undefined;
+    linkedHeatSource = undefined;
     drawPanel(moveFocus);
     showMap();
     if (state && !attemptedKey) connectGoogle(savedGoogleKey() || configuredKey);
@@ -269,7 +316,7 @@ async function start() {
       zone.classList.add('spirulina-boundary');
       svg.append(zone);
     }
-    const pins = pinPositions(byState.get(state.id), main, width, height);
+    const pins = pinPositions(visibleSites(), main, width, height);
     for (const { site, anchor, position } of pins) {
       if (anchor[0] !== position[0] || anchor[1] !== position[1]) {
         const leader = document.createElementNS(svgNamespace, 'line');
@@ -281,7 +328,7 @@ async function start() {
       }
       const button = el('button', '', `pin ${site.kind ?? 'facilities'}`);
       button.type = 'button';
-      button.innerHTML = icon(site.kind ? 'spiral' : 'server');
+      button.innerHTML = icon(markerGlyph(site));
       button.setAttribute('aria-label', site.name);
       button.setAttribute('aria-pressed', String(site.id === selected?.id));
       button.style.left = `${position[0]}px`;
@@ -298,6 +345,12 @@ async function start() {
     return option;
   }));
   picker.addEventListener('change', () => chooseState(picker.value, false));
+  showBiogas.addEventListener('change', () => {
+    if (!state) return;
+    if (!showBiogas.checked && selected?.kind === 'biogas-site') selected = undefined;
+    showMap();
+    drawPanel();
+  });
   back.addEventListener('click', () => {
     chooseState('', false);
     picker.focus();

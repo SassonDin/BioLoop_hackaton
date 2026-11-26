@@ -1,16 +1,20 @@
 import { icon } from './icons.js';
+import { markerGlyph } from './industrial-heat.js';
 import { relativeLongitude } from './states.js';
 
 const keyName = 'bioloop.googleMapsBrowserKey';
 const mapId = 'DEMO_MAP_ID';
+const demoHost = 'bioloop-atlas.bountifulllama8.chatgpt.site';
 
 export async function localGoogleKey(hostname = location.hostname, request = fetch) {
-  if (!['127.0.0.1', 'localhost', '[::1]'].includes(hostname)) return '';
-  const response = await request('./google-maps.local.json', { cache: 'no-store' });
+  const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(hostname);
+  if (!loopback && hostname !== demoHost) return '';
+  const path = loopback ? './google-maps.local.json' : './google-maps.demo.json';
+  const response = await request(path, { cache: 'no-store' });
   if (response.status === 404) return '';
-  if (!response.ok) throw new Error('Could not read google-maps.local.json.');
+  if (!response.ok) throw new Error('Could not read the Maps browser configuration.');
   const config = await response.json();
-  if (typeof config?.browserKey !== 'string') throw new Error('The local Maps config needs a browserKey string.');
+  if (typeof config?.browserKey !== 'string') throw new Error('The Maps config needs a browserKey string.');
   return config.browserKey.trim();
 }
 
@@ -113,7 +117,7 @@ export function createFacilityMap(container, { Map, Polygon, AdvancedMarkerEleme
         });
         const glyph = document.createElement('span');
         glyph.className = `google-facility-pin ${facility.kind ?? ''}`;
-        glyph.innerHTML = icon(facility.kind ? 'spiral' : 'server');
+        glyph.innerHTML = icon(markerGlyph(facility));
         if (offset) glyph.style.translate = `${(offset % 2 ? 1 : -1) * Math.ceil(offset / 2) * 34}px 0`;
         marker.append(glyph);
         marker.addEventListener('gmp-click', () => onSelect(facility));

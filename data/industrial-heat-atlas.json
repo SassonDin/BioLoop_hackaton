@@ -1,0 +1,1268 @@
+{
+  "locations": [
+    {
+      "id": "DC-WA-001",
+      "name": "Westin Building Exchange",
+      "kind": "district-data-center",
+      "state": "53",
+      "status": "operating",
+      "coordinates": [
+        -122.33816,
+        47.61413
+      ],
+      "precision": "geocoded address",
+      "source": "https://www.aboutamazon.com/news/sustainability/the-super-efficient-heat-source-hidden-below-amazons-seattle-headquarters"
+    },
+    {
+      "id": "DH-WA-001",
+      "name": "Amazon Denny Triangle EcoDistrict Energy Loop (Doppler Central Plant)",
+      "kind": "district-heat-user",
+      "state": "53",
+      "status": "operating",
+      "coordinates": [
+        -122.33834,
+        47.6151
+      ],
+      "precision": "geocoded address",
+      "source": "https://www.aboutamazon.com/news/sustainability/the-super-efficient-heat-source-hidden-below-amazons-seattle-headquarters"
+    },
+    {
+      "id": "DC-MA-001",
+      "name": "Markley Boston (One Summer Street)",
+      "kind": "district-data-center",
+      "state": "25",
+      "status": "operating",
+      "coordinates": [
+        -71.05837,
+        42.35565
+      ],
+      "precision": "geocoded address",
+      "source": "https://www.markleygroup.com/data-center/one-summer-street-boston"
+    },
+    {
+      "id": "DH-MA-001",
+      "name": "Vicinity Energy Boston/Cambridge District Steam Network (Kneeland St Node)",
+      "kind": "district-heat-user",
+      "state": "25",
+      "status": "operating",
+      "coordinates": [
+        -71.05797,
+        42.34975
+      ],
+      "precision": "geocoded address",
+      "source": "https://www.vicinityenergy.us/boston"
+    },
+    {
+      "id": "DC-MN-001",
+      "name": "The 511 Building (Cologix MIN2/MIN3/MIN4/MIN5 Carrier Hotel)",
+      "kind": "district-data-center",
+      "state": "27",
+      "status": "operating",
+      "coordinates": [
+        -93.25595,
+        44.97405
+      ],
+      "precision": "geocoded address",
+      "source": "https://cologix.com/data-centers/minneapolis-minnesota/"
+    },
+    {
+      "id": "DH-MN-001",
+      "name": "Cordia Energy Minneapolis District Energy System (Main Plant)",
+      "kind": "district-heat-user",
+      "state": "27",
+      "status": "operating",
+      "coordinates": [
+        -93.26217,
+        44.98247
+      ],
+      "precision": "geocoded address",
+      "source": "https://cordiaenergy.com/minneapolis"
+    },
+    {
+      "id": "DH-MN-002",
+      "name": "University of Minnesota Twin Cities District Heating (Southeast Steam Plant)",
+      "kind": "district-heat-user",
+      "state": "27",
+      "status": "operating",
+      "coordinates": [
+        -93.2491,
+        44.9808
+      ],
+      "precision": "geocoded address",
+      "source": "https://fm.umn.edu/facilities/energy-plants"
+    },
+    {
+      "id": "DH-MN-003",
+      "name": "District Energy St. Paul (Hans O. Nyman Energy Center)",
+      "kind": "district-heat-user",
+      "state": "27",
+      "status": "operating",
+      "coordinates": [
+        -93.09648,
+        44.94325
+      ],
+      "precision": "geocoded address",
+      "source": "https://www.districtenergy.com/how-it-works"
+    },
+    {
+      "id": "CZ-MN-001",
+      "name": "St. Paul Downtown / West Side Greenfield DC Candidate Zone",
+      "kind": "district-proposal",
+      "state": "27",
+      "status": "unknown",
+      "coordinates": [
+        -93.091,
+        44.938
+      ],
+      "precision": "city/county reference point",
+      "source": "https://www.districtenergy.com/how-it-works"
+    },
+    {
+      "id": "DC-CO-001",
+      "name": "CoreSite DE1 (Denver Gas & Electric Building)",
+      "kind": "district-data-center",
+      "state": "08",
+      "status": "operating",
+      "coordinates": [
+        -104.995,
+        39.74556
+      ],
+      "precision": "geocoded address",
+      "source": "https://www.coresite.com/data-centers/denver"
+    },
+    {
+      "id": "DH-CO-001",
+      "name": "National Western Center Campus Energy Ambient Thermal Loop",
+      "kind": "district-heat-user",
+      "state": "08",
+      "status": "operating",
+      "coordinates": [
+        -104.97022,
+        39.78202
+      ],
+      "precision": "geocoded address",
+      "source": "https://nationalwesterncenter.com/sustainability/"
+    },
+    {
+      "id": "DC-IL-001",
+      "name": "Digital Realty 350 E. Cermak Road (Lakeside Technology Center)",
+      "kind": "district-data-center",
+      "state": "17",
+      "status": "operating",
+      "coordinates": [
+        -87.61853,
+        41.85417
+      ],
+      "precision": "geocoded address",
+      "source": "https://www.digitalrealty.com/data-centers/chicago/350-east-cermak"
+    },
+    {
+      "id": "DH-IL-001",
+      "name": "University of Illinois Chicago (UIC) District Heating System (West CHP & East HTHW)",
+      "kind": "district-heat-user",
+      "state": "17",
+      "status": "operating",
+      "coordinates": [
+        -87.665,
+        41.868
+      ],
+      "precision": "city/county reference point",
+      "source": "https://utilities.uic.edu/"
+    },
+    {
+      "id": "DC-NY-001",
+      "name": "Digital Realty 32 Avenue of the Americas (JFK13)",
+      "kind": "district-data-center",
+      "state": "36",
+      "status": "operating",
+      "coordinates": [
+        -74.0046,
+        40.72
+      ],
+      "precision": "geocoded address",
+      "source": "https://www.digitalrealty.com/data-centers/new-york/32-avenue-of-the-americas"
+    },
+    {
+      "id": "DH-NY-001",
+      "name": "Con Edison Manhattan District Steam System (East River Generating Station)",
+      "kind": "district-heat-user",
+      "state": "36",
+      "status": "operating",
+      "coordinates": [
+        -73.97383,
+        40.72814
+      ],
+      "precision": "geocoded address",
+      "source": "https://www.coned.com/en/services-and-outages/buying-using-energy/steam"
+    },
+    {
+      "id": "DC-ID-001",
+      "name": "Meta Kuna Data Center Campus",
+      "kind": "district-data-center",
+      "state": "16",
+      "status": "operating",
+      "coordinates": [
+        -116.425,
+        43.468
+      ],
+      "precision": "city/county reference point",
+      "source": "https://www.datacentermap.com/usa/idaho/kuna/"
+    },
+    {
+      "id": "DH-ID-001",
+      "name": "City of Boise Municipal Geothermal District Heating System",
+      "kind": "district-heat-user",
+      "state": "16",
+      "status": "operating",
+      "coordinates": [
+        -116.2023,
+        43.615
+      ],
+      "precision": "city/county reference point",
+      "source": "https://www.cityofboise.org/departments/public-works/geothermal/"
+    },
+    {
+      "id": "LOC-STL-1000418",
+      "name": "US Steel Corp - Gary Works",
+      "kind": "steel-heat-user",
+      "state": "18",
+      "status": "historical_reporter",
+      "coordinates": [
+        -87.3281,
+        41.6133
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1000418"
+    },
+    {
+      "id": "LOC-STL-1003962",
+      "name": "Cleveland-Cliffs Burns Harbor LLC",
+      "kind": "steel-heat-user",
+      "state": "18",
+      "status": "historical_reporter",
+      "coordinates": [
+        -87.131,
+        41.634
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1003962"
+    },
+    {
+      "id": "LOC-STL-1000156",
+      "name": "Cleveland-Cliffs Steel LLC",
+      "kind": "steel-heat-user",
+      "state": "18",
+      "status": "historical_reporter",
+      "coordinates": [
+        -87.4264,
+        41.68
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1000156"
+    },
+    {
+      "id": "LOC-STL-1007177",
+      "name": "Cleveland-Cliffs Cleveland Works LLC",
+      "kind": "steel-heat-user",
+      "state": "39",
+      "status": "historical_reporter",
+      "coordinates": [
+        -81.6728,
+        41.4739
+      ],
+      "precision": "verified facility point",
+      "source": "https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/3ID00003.pdf"
+    },
+    {
+      "id": "LOC-STL-1000233",
+      "name": "US Steel (Edgar Thomson)",
+      "kind": "steel-heat-user",
+      "state": "42",
+      "status": "historical_reporter",
+      "coordinates": [
+        -79.8564,
+        40.3925
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1000233"
+    },
+    {
+      "id": "LOC-STL-1000274",
+      "name": "Cleveland-Cliffs Steel Corporation - Middletown Works",
+      "kind": "steel-heat-user",
+      "state": "39",
+      "status": "historical_reporter",
+      "coordinates": [
+        -84.3901,
+        39.4968
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1000274"
+    },
+    {
+      "id": "LOC-STL-1006041",
+      "name": "US STEEL - GRANITE CITY",
+      "kind": "steel-heat-user",
+      "state": "17",
+      "status": "historical_reporter",
+      "coordinates": [
+        -90.1367,
+        38.6954
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1006041"
+    },
+    {
+      "id": "LOC-STL-1010766",
+      "name": "Nucor Steel Louisiana LLC",
+      "kind": "steel-heat-user",
+      "state": "22",
+      "status": "historical_reporter",
+      "coordinates": [
+        -90.860528,
+        30.081306
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1010766"
+    },
+    {
+      "id": "LOC-STL-1003403",
+      "name": "CLEVELAND-CLIFFS STEEL CORPORATION DEARBORN WORKS",
+      "kind": "steel-heat-user",
+      "state": "26",
+      "status": "historical_reporter",
+      "coordinates": [
+        -83.162934,
+        42.301742
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1003403"
+    },
+    {
+      "id": "LOC-STL-1005584",
+      "name": "STEEL DYNAMICS INC",
+      "kind": "steel-heat-user",
+      "state": "18",
+      "status": "historical_reporter",
+      "coordinates": [
+        -84.914083,
+        41.364278
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1005584"
+    },
+    {
+      "id": "LOC-STL-1014155",
+      "name": "IronUnits LLC",
+      "kind": "steel-heat-user",
+      "state": "39",
+      "status": "historical_reporter",
+      "coordinates": [
+        -83.477908,
+        41.675323
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1014155"
+    },
+    {
+      "id": "LOC-STL-1000588",
+      "name": "Cleveland-Cliffs Steel LLC",
+      "kind": "steel-heat-user",
+      "state": "18",
+      "status": "historical_reporter",
+      "coordinates": [
+        -87.459167,
+        41.651165
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1000588"
+    },
+    {
+      "id": "LOC-STL-1002266",
+      "name": "NUCOR STEEL - BERKELEY",
+      "kind": "steel-heat-user",
+      "state": "45",
+      "status": "historical_reporter",
+      "coordinates": [
+        -79.8816,
+        33.004097
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1002266"
+    },
+    {
+      "id": "LOC-STL-1012625",
+      "name": "ArcelorMittal Texas HBI",
+      "kind": "steel-heat-user",
+      "state": "48",
+      "status": "historical_reporter",
+      "coordinates": [
+        -97.277778,
+        27.888611
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1012625"
+    },
+    {
+      "id": "LOC-STL-1005976",
+      "name": "NUCOR STEEL DECATUR",
+      "kind": "steel-heat-user",
+      "state": "01",
+      "status": "historical_reporter",
+      "coordinates": [
+        -87.089036,
+        34.638906
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1005976"
+    },
+    {
+      "id": "LOC-STL-1005163",
+      "name": "NORTH STAR BLUESCOPE STEEL LLC *",
+      "kind": "steel-heat-user",
+      "state": "39",
+      "status": "historical_reporter",
+      "coordinates": [
+        -84.03759,
+        41.5684
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1005163"
+    },
+    {
+      "id": "LOC-STL-1000802",
+      "name": "US STEEL - IRVIN WORKS",
+      "kind": "steel-heat-user",
+      "state": "42",
+      "status": "historical_reporter",
+      "coordinates": [
+        -79.9108,
+        40.3372
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1000802"
+    },
+    {
+      "id": "LOC-STL-1005283",
+      "name": "SSAB ALABAMA INCORPORATED",
+      "kind": "steel-heat-user",
+      "state": "01",
+      "status": "historical_reporter",
+      "coordinates": [
+        -88.012823,
+        30.943048
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1005283"
+    },
+    {
+      "id": "LOC-STL-1005602",
+      "name": "STEEL DYNAMICS. INC. (SDI), STRUCTUAL AND RAIL DIVISION",
+      "kind": "steel-heat-user",
+      "state": "18",
+      "status": "historical_reporter",
+      "coordinates": [
+        -85.395659,
+        41.124348
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1005602"
+    },
+    {
+      "id": "LOC-STL-1003860",
+      "name": "TIMKENSTEEL CORP (1576000613)",
+      "kind": "steel-heat-user",
+      "state": "39",
+      "status": "historical_reporter",
+      "coordinates": [
+        -81.397259,
+        40.780505
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1003860"
+    },
+    {
+      "id": "LOC-STL-1014686",
+      "name": "Steel Dynamics Southwest, LLC",
+      "kind": "steel-heat-user",
+      "state": "48",
+      "status": "historical_reporter",
+      "coordinates": [
+        -97.464965,
+        28.057072
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1014686"
+    },
+    {
+      "id": "LOC-STL-1002147",
+      "name": "SSAB Iowa Inc.",
+      "kind": "steel-heat-user",
+      "state": "19",
+      "status": "historical_reporter",
+      "coordinates": [
+        -90.82278,
+        41.48553
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1002147"
+    },
+    {
+      "id": "LOC-STL-1005344",
+      "name": "CHAPARRAL STEEL MIDLOTHIAN PLANT",
+      "kind": "steel-heat-user",
+      "state": "48",
+      "status": "historical_reporter",
+      "coordinates": [
+        -97.036607,
+        32.458249
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1005344"
+    },
+    {
+      "id": "LOC-STL-1004151",
+      "name": "NUCOR STEEL INDIANA",
+      "kind": "steel-heat-user",
+      "state": "18",
+      "status": "historical_reporter",
+      "coordinates": [
+        -86.8301,
+        39.9747
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1004151"
+    },
+    {
+      "id": "LOC-STL-1002903",
+      "name": "Cleveland-Cliffs Steel Corporation /BUTLER WORKS",
+      "kind": "steel-heat-user",
+      "state": "42",
+      "status": "historical_reporter",
+      "coordinates": [
+        -79.94273,
+        40.82926
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1002903"
+    },
+    {
+      "id": "LOC-STL-1003902",
+      "name": "CF & I STEEL L P/ DBA ROCKY MOUNTAIN STEEL MILLS",
+      "kind": "steel-heat-user",
+      "state": "08",
+      "status": "historical_reporter",
+      "coordinates": [
+        -104.607257,
+        38.232627
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1003902"
+    },
+    {
+      "id": "LOC-STL-1002958",
+      "name": "NUCOR STEEL HERTFORD COUNTY",
+      "kind": "steel-heat-user",
+      "state": "37",
+      "status": "historical_reporter",
+      "coordinates": [
+        -76.81115,
+        36.355216
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1002958"
+    },
+    {
+      "id": "LOC-STL-1004259",
+      "name": "STRUCTURAL METALS INC",
+      "kind": "steel-heat-user",
+      "state": "48",
+      "status": "historical_reporter",
+      "coordinates": [
+        -98.02368,
+        29.57906
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1004259"
+    },
+    {
+      "id": "LOC-STL-1005777",
+      "name": "NUCOR STEEL - UTAH",
+      "kind": "steel-heat-user",
+      "state": "49",
+      "status": "historical_reporter",
+      "coordinates": [
+        -112.1964,
+        41.8825
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1005777"
+    },
+    {
+      "id": "LOC-STL-1000159",
+      "name": "US Steel (Fairfield Works)",
+      "kind": "steel-heat-user",
+      "state": "01",
+      "status": "historical_reporter",
+      "coordinates": [
+        -86.9261,
+        33.4833
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1000159"
+    },
+    {
+      "id": "LOC-STL-1003457",
+      "name": "Nucor Steel Tuscaloosa, Inc.",
+      "kind": "steel-heat-user",
+      "state": "01",
+      "status": "historical_reporter",
+      "coordinates": [
+        -87.50693,
+        33.23375
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1003457"
+    },
+    {
+      "id": "LOC-STL-1003688",
+      "name": "STEEL DYNAMICS, INC. (SDI)",
+      "kind": "steel-heat-user",
+      "state": "18",
+      "status": "historical_reporter",
+      "coordinates": [
+        -86.482113,
+        39.876783
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1003688"
+    },
+    {
+      "id": "LOC-STL-1007946",
+      "name": "NUCOR STEEL DARLINGTON",
+      "kind": "steel-heat-user",
+      "state": "45",
+      "status": "historical_reporter",
+      "coordinates": [
+        -79.896878,
+        34.375958
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1007946"
+    },
+    {
+      "id": "LOC-STL-1004036",
+      "name": "CARPENTER TECHNOLOGY",
+      "kind": "steel-heat-user",
+      "state": "42",
+      "status": "historical_reporter",
+      "coordinates": [
+        -75.936838,
+        40.361105
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1004036"
+    },
+    {
+      "id": "LOC-STL-1003380",
+      "name": "Cleveland-Cliffs Warren",
+      "kind": "steel-heat-user",
+      "state": "39",
+      "status": "historical_reporter",
+      "coordinates": [
+        -80.81682,
+        41.211242
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1003380"
+    },
+    {
+      "id": "LOC-STL-1002768",
+      "name": "Vallourec Star",
+      "kind": "steel-heat-user",
+      "state": "39",
+      "status": "historical_reporter",
+      "coordinates": [
+        -80.671532,
+        41.128041
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1002768"
+    },
+    {
+      "id": "LOC-STL-1003668",
+      "name": "CLEVELAND-CLIFFS PLATE LLC-COATESVILLE",
+      "kind": "steel-heat-user",
+      "state": "42",
+      "status": "historical_reporter",
+      "coordinates": [
+        -75.82791,
+        39.98301
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1003668"
+    },
+    {
+      "id": "LOC-STL-1006325",
+      "name": "CLEVELAND-CLIFFS RIVERDALE LLC",
+      "kind": "steel-heat-user",
+      "state": "17",
+      "status": "historical_reporter",
+      "coordinates": [
+        -87.625847,
+        41.656474
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1006325"
+    },
+    {
+      "id": "LOC-STL-1006901",
+      "name": "CHARTER STEEL",
+      "kind": "steel-heat-user",
+      "state": "55",
+      "status": "historical_reporter",
+      "coordinates": [
+        -87.94966,
+        43.39695
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1006901"
+    },
+    {
+      "id": "LOC-STL-1003093",
+      "name": "NUCOR STEEL MEMPHIS INC",
+      "kind": "steel-heat-user",
+      "state": "47",
+      "status": "historical_reporter",
+      "coordinates": [
+        -90.15314,
+        35.04991
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1003093"
+    },
+    {
+      "id": "LOC-STL-1005346",
+      "name": "CMC Steel SC",
+      "kind": "steel-heat-user",
+      "state": "45",
+      "status": "historical_reporter",
+      "coordinates": [
+        -81.049798,
+        33.963256
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1005346"
+    },
+    {
+      "id": "LOC-STL-1003474",
+      "name": "CHARTER STEEL CLEVELAND *",
+      "kind": "steel-heat-user",
+      "state": "39",
+      "status": "historical_reporter",
+      "coordinates": [
+        -81.66421,
+        41.442661
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1003474"
+    },
+    {
+      "id": "LOC-STL-1006530",
+      "name": "Cleveland-Cliffs Steel Corporation - Mansfield Works",
+      "kind": "steel-heat-user",
+      "state": "39",
+      "status": "historical_reporter",
+      "coordinates": [
+        -82.52384,
+        40.78513
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1006530"
+    },
+    {
+      "id": "LOC-STL-1004811",
+      "name": "KEYSTONE STEEL & WIRE CO",
+      "kind": "steel-heat-user",
+      "state": "17",
+      "status": "historical_reporter",
+      "coordinates": [
+        -89.645771,
+        40.642503
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1004811"
+    },
+    {
+      "id": "LOC-STL-1006906",
+      "name": "CMC STEEL TENNESSEE",
+      "kind": "steel-heat-user",
+      "state": "47",
+      "status": "historical_reporter",
+      "coordinates": [
+        -83.95645,
+        35.97812
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1006906"
+    },
+    {
+      "id": "LOC-STL-1004215",
+      "name": "Cleveland-Cliffs Steelton LLC",
+      "kind": "steel-heat-user",
+      "state": "42",
+      "status": "historical_reporter",
+      "coordinates": [
+        -76.848611,
+        40.226389
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1004215"
+    },
+    {
+      "id": "LOC-STL-1005003",
+      "name": "BRACKENRIDGE PLANT",
+      "kind": "steel-heat-user",
+      "state": "42",
+      "status": "historical_reporter",
+      "coordinates": [
+        -79.7291,
+        40.6081
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1005003"
+    },
+    {
+      "id": "LOC-STL-1002621",
+      "name": "NUCOR STEEL KANKAKEE, INC.",
+      "kind": "steel-heat-user",
+      "state": "17",
+      "status": "historical_reporter",
+      "coordinates": [
+        -87.856643,
+        41.181332
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1002621"
+    },
+    {
+      "id": "LOC-STL-1004411",
+      "name": "GERDAU MACSTEEL MONROE",
+      "kind": "steel-heat-user",
+      "state": "26",
+      "status": "historical_reporter",
+      "coordinates": [
+        -83.361645,
+        41.897173
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1004411"
+    },
+    {
+      "id": "LOC-STL-1000394",
+      "name": "CHAPARRAL STEEL",
+      "kind": "steel-heat-user",
+      "state": "51",
+      "status": "historical_reporter",
+      "coordinates": [
+        -77.447487,
+        37.179254
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1000394"
+    },
+    {
+      "id": "LOC-STL-1007348",
+      "name": "Optimus Steel LLC",
+      "kind": "steel-heat-user",
+      "state": "48",
+      "status": "historical_reporter",
+      "coordinates": [
+        -94.01262,
+        30.12445
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1007348"
+    },
+    {
+      "id": "LOC-STL-1007866",
+      "name": "NLMK INDIANA",
+      "kind": "steel-heat-user",
+      "state": "18",
+      "status": "historical_reporter",
+      "coordinates": [
+        -87.16148,
+        41.62152
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1007866"
+    },
+    {
+      "id": "LOC-STL-1000714",
+      "name": "ROANOKE ELECTRIC STEEL CORPORATION",
+      "kind": "steel-heat-user",
+      "state": "51",
+      "status": "historical_reporter",
+      "coordinates": [
+        -79.99861,
+        37.27251
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1000714"
+    },
+    {
+      "id": "LOC-STL-1002216",
+      "name": "CMC Steel Florida",
+      "kind": "steel-heat-user",
+      "state": "12",
+      "status": "historical_reporter",
+      "coordinates": [
+        -81.977729,
+        30.28835
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1002216"
+    },
+    {
+      "id": "LOC-STL-1003981",
+      "name": "SMI STEEL LLC",
+      "kind": "steel-heat-user",
+      "state": "01",
+      "status": "historical_reporter",
+      "coordinates": [
+        -86.757929,
+        33.534104
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1003981"
+    },
+    {
+      "id": "LOC-STL-1004493",
+      "name": "GERDAU AMERISTEEL",
+      "kind": "steel-heat-user",
+      "state": "47",
+      "status": "historical_reporter",
+      "coordinates": [
+        -88.81766,
+        35.72409
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1004493"
+    },
+    {
+      "id": "LOC-STL-1001103",
+      "name": "GERDAU AMERISTEEL CARTERSVILLE STEEL MILL",
+      "kind": "steel-heat-user",
+      "state": "13",
+      "status": "historical_reporter",
+      "coordinates": [
+        -84.797775,
+        34.242779
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1001103"
+    },
+    {
+      "id": "LOC-STL-1000029",
+      "name": "NUCOR STEEL SEATTLE INC",
+      "kind": "steel-heat-user",
+      "state": "53",
+      "status": "historical_reporter",
+      "coordinates": [
+        -122.367332,
+        47.569331
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1000029"
+    },
+    {
+      "id": "LOC-STL-1006144",
+      "name": "NUCOR STEEL JACKSON INC",
+      "kind": "steel-heat-user",
+      "state": "28",
+      "status": "historical_reporter",
+      "coordinates": [
+        -90.137278,
+        32.312167
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1006144"
+    },
+    {
+      "id": "LOC-STL-1006341",
+      "name": "NUCOR STEEL AUBURN INC",
+      "kind": "steel-heat-user",
+      "state": "36",
+      "status": "historical_reporter",
+      "coordinates": [
+        -76.57087,
+        42.95071
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1006341"
+    },
+    {
+      "id": "LOC-STL-1004152",
+      "name": "NUCOR STEEL BIRMINGHAM INC",
+      "kind": "steel-heat-user",
+      "state": "01",
+      "status": "historical_reporter",
+      "coordinates": [
+        -86.8093,
+        33.54539
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1004152"
+    },
+    {
+      "id": "LOC-STL-1003052",
+      "name": "GERDAU - FORT SMITH MILL",
+      "kind": "steel-heat-user",
+      "state": "05",
+      "status": "historical_reporter",
+      "coordinates": [
+        -94.375278,
+        35.3025
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1003052"
+    },
+    {
+      "id": "LOC-STL-1006708",
+      "name": "CMC Steel New Jersey",
+      "kind": "steel-heat-user",
+      "state": "34",
+      "status": "historical_reporter",
+      "coordinates": [
+        -74.320981,
+        40.480106
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1006708"
+    },
+    {
+      "id": "LOC-STL-1005755",
+      "name": "CASCADE STEEL ROLLING MILLS INC",
+      "kind": "steel-heat-user",
+      "state": "41",
+      "status": "historical_reporter",
+      "coordinates": [
+        -123.15905,
+        45.22863
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1005755"
+    },
+    {
+      "id": "LOC-STL-1003799",
+      "name": "Republic Steel - Canton Plant",
+      "kind": "steel-heat-user",
+      "state": "39",
+      "status": "historical_reporter",
+      "coordinates": [
+        -81.332864,
+        40.803234
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1003799"
+    },
+    {
+      "id": "LOC-STL-1005536",
+      "name": "STD STEEL BURNHAM PLT",
+      "kind": "steel-heat-user",
+      "state": "42",
+      "status": "historical_reporter",
+      "coordinates": [
+        -77.571944,
+        40.636944
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1005536"
+    },
+    {
+      "id": "LOC-STL-1004038",
+      "name": "CMC Steel Arizona",
+      "kind": "steel-heat-user",
+      "state": "04",
+      "status": "historical_reporter",
+      "coordinates": [
+        -111.5863,
+        33.2853
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1004038"
+    },
+    {
+      "id": "LOC-STL-1005190",
+      "name": "IPSCO KOPPEL TUBULARS CORP KOPPEL WORKS",
+      "kind": "steel-heat-user",
+      "state": "42",
+      "status": "historical_reporter",
+      "coordinates": [
+        -80.31814,
+        40.835648
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1005190"
+    },
+    {
+      "id": "LOC-STL-1014582",
+      "name": "Nucor Steel Brandenburg",
+      "kind": "steel-heat-user",
+      "state": "21",
+      "status": "historical_reporter",
+      "coordinates": [
+        -86.133019,
+        38.004697
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1014582"
+    },
+    {
+      "id": "LOC-STL-1012352",
+      "name": "Nucor Steel Longview",
+      "kind": "steel-heat-user",
+      "state": "48",
+      "status": "historical_reporter",
+      "coordinates": [
+        -94.707062,
+        32.381759
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1012352"
+    },
+    {
+      "id": "LOC-STL-1013215",
+      "name": "CMC Steel Oklahoma, LLC",
+      "kind": "steel-heat-user",
+      "state": "40",
+      "status": "historical_reporter",
+      "coordinates": [
+        -96.404008,
+        33.997672
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1013215"
+    },
+    {
+      "id": "LOC-STL-1006972",
+      "name": "SWVA, INC.",
+      "kind": "steel-heat-user",
+      "state": "54",
+      "status": "historical_reporter",
+      "coordinates": [
+        -82.42532,
+        38.4265
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1006972"
+    },
+    {
+      "id": "LOC-STL-1003507",
+      "name": "Gerdau Ameristeel US, Inc - Charlotte Mill",
+      "kind": "steel-heat-user",
+      "state": "37",
+      "status": "historical_reporter",
+      "coordinates": [
+        -80.83114,
+        35.33908
+      ],
+      "precision": "verified facility point",
+      "source": "https://ghgdata.epa.gov/ghgp/html/2023.do?et=undefined&id=1003507"
+    }
+  ],
+  "pairings": [
+    {
+      "id": "PAIR-WA-001",
+      "heatSource": "DC-WA-001",
+      "heatUser": "DH-WA-001",
+      "status": "documented_operating",
+      "straightKm": 0.11,
+      "routeKm": 0.15,
+      "source": "https://www.aboutamazon.com/news/sustainability/the-super-efficient-heat-source-hidden-below-amazons-seattle-headquarters",
+      "maxTransferMw": 5,
+      "capacitySource": "https://www.eia.gov/analysis/studies/districtservices/pdf/districtservices.pdf"
+    },
+    {
+      "id": "PAIR-MA-001",
+      "heatSource": "DC-MA-001",
+      "heatUser": "DH-MA-001",
+      "status": "screening_candidate",
+      "straightKm": 0.66,
+      "routeKm": 0.84,
+      "source": "https://www.markleygroup.com/data-center/one-summer-street-boston"
+    },
+    {
+      "id": "PAIR-MN-001",
+      "heatSource": "DC-MN-001",
+      "heatUser": "DH-MN-001",
+      "status": "screening_candidate",
+      "straightKm": 1.06,
+      "routeKm": 1.36,
+      "source": "https://cordiaenergy.com/minneapolis"
+    },
+    {
+      "id": "PAIR-MN-002",
+      "heatSource": "DC-MN-001",
+      "heatUser": "DH-MN-002",
+      "status": "screening_candidate",
+      "straightKm": 0.92,
+      "routeKm": 1.33,
+      "source": "https://fm.umn.edu/facilities/energy-plants"
+    },
+    {
+      "id": "PAIR-MN-003",
+      "heatSource": "CZ-MN-001",
+      "heatUser": "DH-MN-003",
+      "status": "screening_candidate",
+      "straightKm": 0.73,
+      "routeKm": 1.02,
+      "source": "https://www.districtenergy.com/how-it-works"
+    },
+    {
+      "id": "PAIR-CO-001",
+      "heatSource": "DC-CO-001",
+      "heatUser": "DH-CO-001",
+      "status": "proposed_data_center",
+      "straightKm": 4.57,
+      "routeKm": 5.85,
+      "source": "https://nationalwesterncenter.com/sustainability/"
+    },
+    {
+      "id": "PAIR-IL-001",
+      "heatSource": "DC-IL-001",
+      "heatUser": "DH-IL-001",
+      "status": "screening_candidate",
+      "straightKm": 4.14,
+      "routeKm": 5.3,
+      "source": "https://utilities.uic.edu/"
+    },
+    {
+      "id": "PAIR-NY-001",
+      "heatSource": "DC-NY-001",
+      "heatUser": "DH-NY-001",
+      "status": "screening_candidate",
+      "straightKm": 2.75,
+      "routeKm": 3.52,
+      "source": "https://www.coned.com/en/services-and-outages/buying-using-energy/steam"
+    },
+    {
+      "id": "PAIR-ID-001",
+      "heatSource": "DC-ID-001",
+      "heatUser": "DH-ID-001",
+      "status": "screened_out_direct_piping",
+      "straightKm": 24.28,
+      "routeKm": 29.14,
+      "source": "https://www.cityofboise.org/departments/public-works/geothermal/"
+    }
+  ],
+  "clevelandScenario": {
+    "site": "LOC-STL-1007177",
+    "throughputTonnes": 100000,
+    "preheatMwh": 7500,
+    "supplementalMwh": 62500,
+    "directTempC": 53,
+    "averagePreheatMw": 0.9012256669069935,
+    "netAnnualUsd": -5199063.851873428
+  }
+}

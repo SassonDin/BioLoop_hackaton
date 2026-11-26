@@ -7,6 +7,12 @@
 
 ## Map feeds
 
+The optional **Biogas sites** layer uses the reviewed package's deduplicated generator and upgrader physical sites. Run `python scripts/export-biogas-atlas.py` to refresh the small map snapshot. Pins are geographic screening leads. Location precision can be a gazetteer reference point, and site presence does not establish available feedstock, third-party offtake or a heat connection. Municipal records and processing facility inventories are available in the package.
+
+The industrial heat snapshot in `data/industrial-heat-atlas.json` adds 17 district heating inventory locations and nine relationships from the reviewed team workbook. Only Seattle's Westin–Amazon connection is documented operating. The reported 5 MWth is an upper transfer limit. Route lengths are screening estimates, and other district records retain their workbook location precision and screening status. [EIA district energy study](https://www.eia.gov/analysis/studies/districtservices/pdf/districtservices.pdf)
+
+The same snapshot imports 73 historical steel leads from the team's EPA GHGRP 2023 inventory, with a link to each facility report. The panel ranks nearby heat sources by straight-line distance to the nearest operating data center in the partial atlas inventory, including imported district heating data centers. A nearest match can be distant or use a city or county reference point. The screen does not determine a route or availability of heat, slag, or CO₂. The Cleveland panel uses an illustrative scenario from the corrected workbook. National workbook estimates derived from emissions are excluded from sizing. [EPA GHGRP facility inventory](https://ghgdata.epa.gov/ghgp/main.do)
+
 | Data | Source and method | Coverage and limits |
 |---|---|---|
 | State boundaries | [U.S. Atlas 3.0.1](https://github.com/topojson/us-atlas), 1:10 million Census cartographic boundaries | 50 states and DC. Simplified shapes for navigation. |

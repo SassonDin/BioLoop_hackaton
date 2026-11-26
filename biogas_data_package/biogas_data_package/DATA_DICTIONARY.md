@@ -1,278 +1,190 @@
-# Biogas Data Package — Developer Handoff Guide
+# Biogas Data Package (v2.0) — BioLoop Developer Handoff Guide
 
-Data for a US-wide platform that evaluates using data-center waste heat (**60 °C supply / 40 °C return**) to run anaerobic digestion (AD) at nearby large organic-waste generators, with either on-site RNG upgrading (Scenario A) or raw-biogas supply to an existing upgrader (Scenario B).
+Production-ready, auditable US-wide biogas & waste-heat valorization data package for BioLoop (React, MapLibre, FastAPI, PostgreSQL/PostGIS).
 
-Stack assumed: PostgreSQL + PostGIS, FastAPI, MapLibre/React. All coordinates are **WGS84 (EPSG:4326)**, GeoJSON order `[lon, lat]`.
+All coordinates are **WGS84 (EPSG:4326)**, GeoJSON order `[lon, lat]`. All normalized mass columns are **wet metric tonnes (`1,000 kg`) per year**. All monetary parameters are reconciled to **USD (2026 real)**.
 
-## 1. Folder structure
+---
 
-```
+## 1. Package Inventory
+
+```text
 biogas_data_package/
-├── waste_generators.geojson            # 1,414 large organic-waste generators (Point)
-├── waste_generators.csv                # same rows, flat (lat/lon columns)
-├── biogas_upgraders_and_offtakers.geojson   # 483 RNG/CNG upgrading & injection sites (Point)
-├── feedstock_biogas_specs.json         # 10 feedstocks, engineering conversion table (PK = feedstock_id)
-├── us_state_biogas_policy.json         # 51 records: 50 states + DC (PK = state_code)
-├── biogas_economics_config.json        # configurable financial assumptions (all `estimated`)
-├── build_manifest.json                 # source endpoints, status, filters, known limitations
-└── DATA_DICTIONARY.md                  # this file
-scripts/                                # reproducible ETL (run_all.py), validate_package.py
+├── waste_generators.geojson / .csv                    # 1,435 industrial food/bev + AgSTAR livestock generators
+├── generator_feedstock_streams.csv                    # 1,446 normalized feedstock streams (splits multi-species farms)
+├── biogas_upgraders_and_offtakers.geojson / .csv      # 485 LMOP + AgSTAR RNG/CNG upgrader leads
+├── physical_sites.geojson / .csv                      # 1,665 unified physical sites (links dual-role & multi-project sites)
+├── municipal_organics_programs_and_audits.geojson/.csv# 285 records: 10 measured Socrata municipal streams + 275 EPA SSO programs
+├── municipal_organics_processors.geojson / .csv       # 6,520 existing composting (5,140) & non-farm AD (1,380) processors
+├── municipal_organics_coverage_by_state.json / .csv   # 51 rows (50 states + DC): explicit geographic coverage & empty-search guard
+├── feedstock_biogas_specs.json                        # 18 feedstocks (incl. explicit proxies, unknown_waste_stream, mixed_livestock_manure_blend)
+├── us_state_biogas_policy.json                        # 51 jurisdictions: field-level verified statutes, regional tipping-fee flags
+├── biogas_economics_config.json                       # 2026 real USD screening config (unconfirmed credits/tipping/digestate disabled by default)
+├── bioloop_biogas_inventory.xlsx                      # BioLoop 6-sheet audit workbook (Locations, Evidence, Pairings, Sources, Assumptions, Coverage_QA)
+├── build_manifest.json                                # Source URLs, HTTP dates, SHA-256 hashes, filter/merge counts, remaining unknowns
+└── DATA_DICTIONARY.md                                 # This file
+scripts/                                               # Modular ETL, siting_screen.py, thermal_screen.py, validate_package.py, test_package.py
 ```
 
-Rebuild: `python3 scripts/run_all.py` (needs network; `SKIP_FETCH=1` reuses `raw_cache/`). Validate: `python3 scripts/validate_package.py`.
-
-### Relationships
-
-```
-waste_generators.primary_feedstock_id ──► feedstock_biogas_specs.<feedstock_id>
-waste_generators.state_code           ──► us_state_biogas_policy.state_code
-biogas_upgraders_and_offtakers.state_code ─► us_state_biogas_policy.state_code
-economics_config.logistics.*_by_feedstock keys ─► feedstock_id
+Rebuild & verify (atomic stage → validate → test → publish):
+```bash
+python3 scripts/run_all.py                 # full fetch + build + validate + test + atomic publish
+SKIP_FETCH=1 python3 scripts/run_all.py    # deterministic offline rebuild from raw_cache/
+python3 scripts/validate_package.py        # substantive validation & CSV/GeoJSON cell-by-cell parity
+python3 scripts/test_package.py            # 12 acceptance & integrity tests
 ```
 
-## 2. Data integrity & confidence semantics (read this first)
+---
 
-Nothing is mocked. Every record has `data_source` and `confidence_level` (`verified` | `estimated`).
+## 2. Core Data-Integrity Semantics (Read Before Integration)
 
-* **`verified`** = the existence and location come straight from a public registry record.
-* **`estimated`** = any modeled, derived, or centroid-based value is involved. The record-level value is the **weakest** component. Component flags `location_confidence` / `volume_confidence` are also given.
+1. **Mass unit normalization (P0-1)**:
+   - EPA EFOM publishes **U.S. short tons/year**; AgSTAR ASABE D384.2 factors are **metric tonnes/year**.
+   - Original values & units are preserved (`reported_mass_value`, `reported_mass_unit`, `reported_low_value`, `reported_high_value`).
+   - Normalized fields (`estimated_generation_wet_tonnes_per_year`, `estimated_generation_low_wet_tonnes_per_year`, `estimated_generation_high_wet_tonnes_per_year`) convert U.S. short tons using `0.90718474` (`1,000 short tons -> 907.18474 metric tonnes`). All downstream gas, heat, hauling, tipping-fee, and economic calculations use **wet metric tonnes**.
+2. **Gross generation ≠ available project feedstock (P0-2)**:
+   - `estimated_generation_wet_tonnes_per_year` is modeled gross generation.
+   - `collectible_wet_tonnes_per_year`, `contracted_or_committed_wet_tonnes_per_year`, and `uncommitted_available_wet_tonnes_per_year` are **`null`** without site audit/contract evidence.
+   - AgSTAR `source_project_status` (`Operational` vs `Construction`) is preserved: `has_operating_digester = true` ONLY for `Operational`, `false` for `Construction`, and `null` for EFOM (`unknown`).
+   - Multi-species livestock farms (`is_multi_species_livestock = true`) retain per-species heads and wet tonnes AND map to `primary_feedstock_id = "mixed_livestock_manure_blend"` (null single-species BMP) so queries MUST join `generator_feedstock_streams.csv` instead of applying one species' BMP to total mass.
+3. **Upgrader reported flow ≠ capacity ≠ willingness to buy (P0-3)**:
+   - Legacy `raw_biogas_capacity_scfm` has been **removed** and replaced by `reported_gas_flow_value`, `reported_gas_flow_unit`, `reported_gas_flow_scfm_equiv`, and `reported_gas_flow_basis`.
+   - `design_upgrading_capacity_scfm` and `spare_upgrading_capacity_scfm` are **`null`** (neither LMOP nor AgSTAR publishes nameplate or spare upgrading capacity).
+   - Every LMOP/AgSTAR record currently has `accepts_third_party_biogas = "unknown"`, `offtake_role_status = "unverified_lead"`, `confirmed_offtake_capacity_scfm = 0.0`, and `scenario_b_eligible = false`. An operating plant with reported flow and unknown third-party acceptance appears as a lead and **cannot enable Scenario B**.
+4. **NAICS feedstock classification (P0-4)**:
+   - Source `naics_code` and `naics_description` are always preserved.
+   - Unambiguous food/beverage industries map to explicitly labeled `*_proxy` feedstocks (`is_industry_proxy = true`).
+   - Ambiguous NAICS codes — including **`312111` (Soft Drink Manufacturing)**, `311999`, `311942`, `311930`, and `311920` — map to `unknown_waste_stream` (`recommended_regime = "unknown"`, `null` gas/heat yields). Soft-drink plants can never inherit a distillery stillage or thermophilic thermal model from NAICS alone.
+5. **Physical sites vs. projects (P1-5)**:
+   - `physical_sites.geojson` / `.csv` is the canonical site entity (`SITE-LMOP-L<id>`, `SITE-AGS-<hash>`, `SITE-EFOM-<id>`).
+   - 12 LMOP landfills host 2–4 distinct RNG projects/expansions (with mixed operational/planned statuses preserved in `project_statuses_present`). Multi-project landfills have `can_sum_project_flows = false` so queries never double-count landfill gas flows across expansions.
+   - 238 AgSTAR sites that appear in both `waste_generators` and `biogas_upgraders_and_offtakers` share one `site_id` (`is_dual_role_generator_and_upgrader = true`) and cross-link via `linked_upgrader_id` ↔ `linked_generator_id`.
+   - EFOM deduplication uses an auditable exact normalized `(state, city, street_address, naics_6)` merge rule that retains every merged `UniqueID` in `merged_source_ids` and logs all clusters in `raw_cache/efom_merge_audit.json`.
+6. **Location uncertainty, three distances, and cross-state search (P1-6)**:
+   - AgSTAR sites carry `gazetteer_geoid`, `gazetteer_matched_name`, `gazetteer_match_method`, `gazetteer_ambiguous_place`, `gazetteer_candidate_geoids`, `location_uncertainty_km`, and `location_uncertainty_basis`.
+   - Same-name places in a state are NEVER silently resolved by largest land area; they are flagged `gazetteer_ambiguous_place = true` and disambiguated by county proximity (or fall back to county centroid).
+   - Distance screening (`scripts/siting_screen.py` & SQL below) evaluates **three separate legs** (`dc_to_digester`, `generator_to_digester`, `digester_to_upgrader`), labels `straight_line_distance_km` separately from `route_distance_km` (`null` unless routed), flags boundary overlaps as `distance_uncertain = true`, and NEVER filters out cross-state matches.
+7. **Municipal organics & empty-search guard (P1-7)**:
+   - `municipal_organics_programs_and_audits` separates metered municipal collection/WRRF co-digestion (`measured_wet_tonnes_per_year`, 10 verified records across NYC, Seattle, Cambridge MA, Ramsey County MN, Providence RI) from EPA SSO program presence (275 communities with households & existing processor commitments, `measured_wet_tonnes_per_year = null`).
+   - `municipal_organics_coverage_by_state.json` covers all 50 states + DC with `empty_search_interpretation = "absence_of_evidence_not_absence_of_municipal_waste"`.
+8. **Thermal coupling screen (P1-8)**:
+   - Blanket `datacenter_water_compatibility` flags have been removed.
+   - `feedstock_biogas_specs.json` splits modeled `modeled_preheat_kwh_th_per_wet_tonne_ref` from `modeled_maintenance_loss_kwh_th_per_wet_tonne_ref` (both modeled reference-climate demand, separate from measured DC supply).
+   - `scripts/thermal_screen.py` treats 60 °C / 40 °C as a reference case. Missing heat supply, pipe distance, return limit, or reactor maintenance demand leaves feasibility unverified. Explicit zeros remain valid inputs. Planned facilities and design-only or reference inputs produce illustrative scenarios. A series exchanger arrangement requires a separate heat balance.
+9. **Auditable 2026 economics (P2-9) & field-level policy (P2-10)**:
+   - All monetary parameters in `biogas_economics_config.json` are escalated to **2026 real USD** with `source_value_2024_usd` and `escalation_factor_2024_to_2026` preserved, plus explicit `mass_basis`, `gas_condition_basis`, and `heating_value_basis`.
+   - Confirmed `$0/wet tonne` at-gate waste purchase price is separate from hauling, handling, and disposal. Tipping fees, digestate sales, and policy credits default to `enabled_by_default = false`. Percentage fixed O&M (`non_energy_fixed_om_pct_of_capex`) explicitly lists `includes` (labor/maintenance) and `excludes` (parasitic electricity) to prevent double-counting.
+   - `us_state_biogas_policy.json` uses `null`/`"unknown"` (never unsourced `false`/`0`) for unaudited states, marks **New Mexico CTFP** (`20.2.92 NMAC`, effective `2026-04-01`) as `has_clean_fuel_standard = true` with `illustrative_credit_price_usd_per_tco2e = null`, publishes `official_source`/`effective_date`/`applicability`/`review_date` per verified program, and explicitly flags EREF regional tipping-fee proxies (`tipping_fee_is_regional_proxy = true`).
 
-| Dataset | Record-level confidence | Why |
-|---|---|---|
-| Generators from EPA Excess Food Opportunities Map (EFOM) | `estimated` | Location geocoded by EPA (`location_confidence=verified`); **tonnage is EPA's modeled excess-food estimate** (midpoint of low/high), not metered |
-| Generators from EPA AgSTAR | `estimated` | AgSTAR has **no coordinates** → Census place/county centroid; tonnage from head counts × ASABE factor |
-| Upgraders from EPA LMOP (landfill-gas RNG) | `verified` | EPA-published coordinates (landfill site; plant on/adjacent) |
-| Upgraders from EPA AgSTAR (pipeline/CNG digesters) | `estimated` | Centroid coordinates |
-| Feedstock specs, policy, economics | `estimated` | Literature/curated values |
+---
 
-**Known limitations (important for UI/UX):**
-1. **AgSTAR locations are centroids** (`location_precision` = `city_centroid` ≈ ±10 km, or `county_centroid` ≈ ±30 km; see `location_uncertainty_km`). 386 of 437 farm generators use city centroids, 51 use county centroids. Show an uncertainty circle and do not claim street-level accuracy. 30 km radius queries on these points can mis-include/exclude sites.
-2. **CAFO coverage is limited to AgSTAR-listed operations (existing digester projects, operational + construction).** No national public CAFO dataset with head counts exists (EPA NPDES data lacks animal counts). CAFOs without digesters are not included. Livestock with an existing digester has `has_existing_digester=true` (the feedstock may already be committed).
-3. **EFOM volumes are modeled** (employee-count-based) “excess food” estimates, a proxy for process residuals, not measured. Sites with midpoint < 1,000 t/yr, retail bakeries, animal-feed plants, bottled water/ice and sites with no estimate were removed. 24 sites above 250,000 t/yr were removed as corporate-wide artifacts attached to one address (e.g. an HQ). Duplicate registrants at one site were collapsed to the largest.
-4. AgSTAR rows without head counts get tonnage **back-calculated from reported biogas** (`volume_basis` says which); this is a lower bound for co-digesting systems.
-5. The AgSTAR spreadsheet at EPA's stable URL is the latest published release at build time (see `build_manifest.json`); LMOP is the 2024-09 composite file.
-6. Policy values (ban status, clean-fuel credit values, tipping fees, permitting scores) are curated; see `field_confidence` per field. Tipping fees for most states are **EREF regional averages**, not state measurements (`tipping_fee_basis`). Verify with state agencies before regulatory/financial decisions.
-7. `accepts_third_party_biogas` for upgraders is `unknown` for every site (no public registry publishes this). Treat as a sales-lead flag, not an assurance.
+## 3. Old-to-New Field Map (v1 → v2)
 
-## 3. File schemas
-
-### 3.1 `waste_generators.geojson` / `.csv`
-
-| Field | Type | Unit / values | Notes |
+| File | Old Field (v1) | New Field(s) (v2) | Notes |
 |---|---|---|---|
-| `facility_id` | string PK | `EFOM-<id>` or `AGS-<hash>` | stable across rebuilds |
-| `name` | string | | as published |
-| `state_code` | string FK | USPS 2-letter | → policy |
-| `county` | string | | |
-| `lat`, `lon` | float | decimal degrees WGS84 | also in geometry |
-| `facility_category` | enum | `dairy_farm`, `swine_farm`, `beef_farm`, `poultry_farm`, `dairy_processing`, `meatpacking`, `brewery`, `beverage_processing`, `fruit_veg_processing`, `food_processing` | |
-| `primary_feedstock_id` | string FK | see §3.3 | |
-| `estimated_wet_tons_per_year` | float | tons of wet feedstock per year (see unit note below) | EFOM: midpoint of low/high; AgSTAR: see `volume_basis` |
-| `data_source` | string | | |
-| `confidence_level` | enum | `verified`/`estimated` | |
-| `location_confidence`, `volume_confidence` | enum | | |
-| `location_precision` | string | `geocoded_street_address`, `city_centroid`, `county_centroid` | |
-| `location_uncertainty_km` | float | km | 0.1 for geocoded addresses |
-| `volume_basis` | string | | how the tonnage was derived |
-| `volume_low_tons_per_year`, `volume_high_tons_per_year` | float | | EFOM only (null for AgSTAR) |
-| `naics_code`, `naics_description`, `address`, `city` | string | | EFOM only (`city` also AgSTAR) |
-| `animal_count` | int | heads | AgSTAR only (sum of reported species) |
-| `has_existing_digester` | bool | | `true` for AgSTAR, null for EFOM |
+| `waste_generators` | `facility_id` (`AGS-...`) | `facility_id` (`GEN-AGS-...`), `site_id` (`SITE-AGS-...`), `linked_upgrader_id` | Separates generator role from shared physical site |
+| `waste_generators` | `estimated_wet_tons_per_year` | `reported_mass_value`, `reported_mass_unit`, `estimated_generation_wet_tonnes_per_year` | Exact short-ton (`0.90718474`) normalization |
+| `waste_generators` | `volume_low/high_tons_per_year` | `reported_low/high_value`, `estimated_generation_low/high_wet_tonnes_per_year` | Normalized metric bounds |
+| `waste_generators` | `has_existing_digester` | `source_project_status`, `existing_digester_status`, `has_operating_digester`, `feedstock_availability_status` | Distinguishes Operational vs Construction |
+| `waste_generators` | `animal_count` | `is_multi_species_livestock`, `dairy_head`, `beef_head`, `swine_head`, `poultry_head`, `*_manure_wet_tonnes_per_year` | Retains species-level mass + `generator_feedstock_streams.csv` |
+| `waste_generators` | *(none)* | `collectible_wet_tonnes_per_year`, `contracted_or_committed_wet_tonnes_per_year`, `uncommitted_available_wet_tonnes_per_year` | Explicitly `null` without audit/contract |
+| `waste_generators` | *(none)* | `gazetteer_geoid`, `gazetteer_matched_name`, `gazetteer_match_method`, `gazetteer_ambiguous_place`, `gazetteer_candidate_geoids` | Full Census Gazetteer provenance |
+| `waste_generators` | *(none)* | `merged_source_ids`, `merged_record_count`, `merge_rule_applied` | Auditable EFOM merge trail |
+| `biogas_upgraders` | `raw_biogas_capacity_scfm` | `reported_gas_flow_value`, `reported_gas_flow_unit`, `reported_gas_flow_scfm_equiv`, `reported_gas_flow_basis` | Renamed; NOT design capacity |
+| `biogas_upgraders` | `capacity_basis` | `design_upgrading_capacity_scfm` (null), `spare_upgrading_capacity_scfm` (null), `offtake_role_status`, `confirmed_offtake_capacity_scfm` (0.0), `scenario_b_eligible` (false) | Explicit lead vs confirmed offtaker gating |
+| `biogas_upgraders` | `upgrader_id` (`LMOP-...`/`AGS-...`) | `upgrader_id` (`UPG-LMOP-...`/`UPG-AGS-...`), `site_id`, `site_project_count`, `project_relationship`, `can_sum_site_flows`, `linked_generator_id` | Site vs project separation |
+| `feedstock_biogas_specs` | `datacenter_water_compatibility` | *(removed)*; replaced by `modeled_preheat_kwh_th_per_wet_tonne_ref`, `modeled_maintenance_loss_kwh_th_per_wet_tonne_ref`, `thermal_screen.py` | No blanket compatibility flags |
+| `feedstock_biogas_specs` | `beverage_residuals` | `brewery_residuals_proxy`, `winery_residuals_proxy`, `distillery_stillage_proxy`, `unknown_waste_stream` | Soft drinks (`312111`) -> `unknown_waste_stream` |
+| `us_state_biogas_policy` | `clean_fuel_credit_usd_per_mmbtu` (0.0 default) | `clean_fuel_standard_program.{status, official_source, effective_date, applicability, review_date, illustrative_*_usd_per_mmbtu_hhv, confirmed_credit_usd_per_mmbtu_hhv}` | `null` when unknown/unestablished; NM active `2026-04-01` |
+| `us_state_biogas_policy` | `avg_landfill_tipping_fee_usd_per_ton` | `avg_landfill_tipping_fee_usd_per_short_ton`, `avg_landfill_tipping_fee_usd_per_metric_tonne`, `tipping_fee_scope`, `tipping_fee_is_regional_proxy` | Regional proxies explicitly flagged |
+| `biogas_economics_config` | `annual_opex_pct_of_capex` (7.0%) | `non_energy_fixed_om_pct_of_capex` (4.0%, explicit `includes`/`excludes`) | Prevents double-counting parasitic power |
 
-> Unit note: EFOM publishes “tons per year” (US short tons in EPA documentation) and AgSTAR factors are metric. The difference is ~10%, well inside the `estimated` uncertainty; the app should treat the column as a consistent “t/yr” planning number.
-
-### 3.2 `biogas_upgraders_and_offtakers.geojson`
-
-| Field | Type | Values / unit |
-|---|---|---|
-| `upgrader_id` | string PK | `LMOP-<projectid>-L<landfillid>` or `AGS-<hash>` |
-| `name`, `state_code` (FK), `county`, `city`, `lat`, `lon` | | |
-| `facility_type` | enum | `landfill_gas_rng_plant`, `farm_digester_with_rng_upgrading` |
-| `end_use` | enum | `RNG_pipeline`, `CNG` (vehicle fuel / local use), `RNG_unspecified` |
-| `operational_status` | enum | `operational`, `under_construction`, `planned` |
-| `raw_biogas_capacity_scfm` | int | SCFM raw biogas into the project (from reported flow); may be null |
-| `capacity_basis` | string | how capacity was derived |
-| `operator_or_owner`, `end_users` | string | as published (AgSTAR: developer / receiving utility) |
-| `accepts_third_party_biogas` | string | always `unknown` |
-| `start_date` | string | year or ISO date |
-| `location_precision`, `location_uncertainty_km` | | |
-| `data_source`, `confidence_level` | | |
-
-Shut-down projects are excluded. Combination LMOP projects appear once per landfill location.
-
-### 3.3 `feedstock_biogas_specs.json`
-
-Object keyed by `feedstock_id` (`dairy_manure`, `swine_manure`, `beef_cattle_manure`, `poultry_manure`, `dairy_processing_waste`, `meat_processing_waste`, `brewery_waste`, `fruit_veg_waste`, `food_processing_residuals`, `beverage_residuals`).
-
-| Field | Unit | Meaning |
-|---|---|---|
-| `display_name` | | |
-| `total_solids_pct` | % of wet mass | TS |
-| `volatile_solids_pct_of_ts` | % of TS | VS |
-| `bmp_m3_ch4_per_ton_vs` | m³ CH₄ / t VS | lab-scale maximum (BMP) |
-| `bmp_realization_factor` | 0–1 | fraction of BMP achieved in full-scale |
-| `methane_content_pct` | % vol | CH₄ in raw biogas |
-| `recommended_regime` | `mesophilic_37C` \| `thermophilic_55C` | |
-| `thermal_demand_kwh_th_per_ton_wet` | kWh_th / t wet | = cp × (T_reactor − 10 °C inlet) × 1.25 losses; assumptions in `thermal_demand_assumptions` |
-| `datacenter_water_compatibility` | `direct_use` \| `marginal_needs_heat_pump_boost` | vs 60 °C supply / 40 °C return; explanation in `datacenter_water_note` |
-| `hrt_days` | days | hydraulic retention time |
-| `digestate_yield_ton_per_ton_wet` | t / t wet | mass balance (feed minus biogas mass) |
-| `derived_ch4_m3_per_ton_wet` | m³ CH₄ / t wet | = TS × VS × BMP × realization |
-| `derived_biogas_m3_per_ton_wet` | m³ biogas / t wet | |
-| `derived_energy_mmbtu_ch4_hhv_per_ton_wet` | MMBtu / t wet | HHV, 0.03572 MMBtu/m³ |
-| `manure_excretion_ton_per_head_year` | t / head / yr | livestock only; basis in `head_basis` |
-| `design_note`, `literature_source`, `data_source`, `confidence_level` | | |
-
-Only `beverage_residuals` is thermophilic (stillage-type feed): a 60 °C supply cannot reach a 55 °C reactor directly with a 40 °C return → feed pre-heat plus heat pump / boiler boost. All mesophilic feedstocks are directly serviceable.
-
-### 3.4 `us_state_biogas_policy.json`
-
-Array of 51 objects. Key fields: `state_code` (PK), `state_name`, `has_organic_landfill_ban` (+`organic_landfill_ban_note`), `has_clean_fuel_standard` (+`clean_fuel_standard_name`, `clean_fuel_credit_price_usd_per_tco2e`, **`clean_fuel_credit_usd_per_mmbtu`** [manure/ag RNG] and `..._food_waste_rng`, method in `clean_fuel_credit_method`), `state_biogas_incentives_summary`, `avg_landfill_tipping_fee_usd_per_ton` (+`tipping_fee_basis`), `permitting_complexity_score` (1 easiest … 5 hardest; analyst heuristic), `field_confidence` (per field), `data_source`, `confidence_level`.
-
-Clean-fuel standards flagged: CA (LCFS), OR (CFP), WA (CFS). Credit values are order-of-magnitude estimates; real value requires a certified carbon-intensity pathway.
-
-### 3.5 `biogas_economics_config.json`
-
-Every parameter object has the shape `{ "value", "unit", "low", "high", "confidence_level": "estimated", "source" }` so it can drive UI sliders. Sections: `_meta` (conversions, data-center loop, discount rate), `scenario_A_onsite_biogas_and_rng_upgrading` (CAPEX per MWth and per SCFM, OPEX %, parasitic kWh, RNG price, D3/D5 RINs, 45Z, digestate), `scenario_B_raw_biogas_to_external_upgrader` (digester-only CAPEX, pipeline $/km, raw-gas transfer price), `logistics` (trucking $/ton-km, haul radii per feedstock, tipping-fee capture fraction). Policy-driven credits live in the policy file. Treat all values as screening-grade and replace with quotes.
+---
 
 ## 4. Loading into PostgreSQL / PostGIS
 
 ```bash
-createdb biogas && psql biogas -c "CREATE EXTENSION IF NOT EXISTS postgis;"
+createdb bioloop && psql bioloop -c "CREATE EXTENSION IF NOT EXISTS postgis;"
 cd biogas_data_package
+
+for layer in physical_sites waste_generators biogas_upgraders_and_offtakers municipal_organics_programs_and_audits municipal_organics_processors; do
+  ogr2ogr -f PostgreSQL PG:"dbname=bioloop host=localhost user=postgres" "${layer}.geojson" \
+    -nln "${layer}" -nlt POINT -lco GEOMETRY_NAME=geom -lco FID=gid -lco SPATIAL_INDEX=GIST \
+    -lco PRECISION=NO -t_srs EPSG:4326 -overwrite
+done
 ```
-
-### 4a. Spatial layers with `ogr2ogr`
-
-```bash
-ogr2ogr -f PostgreSQL PG:"dbname=biogas host=localhost user=postgres" waste_generators.geojson \
-  -nln waste_generators -nlt POINT -lco GEOMETRY_NAME=geom -lco FID=gid -lco SPATIAL_INDEX=GIST \
-  -lco PRECISION=NO -t_srs EPSG:4326 -overwrite
-
-ogr2ogr -f PostgreSQL PG:"dbname=biogas host=localhost user=postgres" biogas_upgraders_and_offtakers.geojson \
-  -nln biogas_upgraders -nlt POINT -lco GEOMETRY_NAME=geom -lco FID=gid -lco SPATIAL_INDEX=GIST \
-  -lco PRECISION=NO -t_srs EPSG:4326 -overwrite
-```
-
-Then keys, a **geography** index (so distances are in metres):
 
 ```sql
-ALTER TABLE waste_generators   ADD CONSTRAINT waste_generators_pk   PRIMARY KEY (facility_id);
-ALTER TABLE biogas_upgraders   ADD CONSTRAINT biogas_upgraders_pk   PRIMARY KEY (upgrader_id);
-CREATE INDEX waste_generators_geog_idx ON waste_generators USING GIST ((geom::geography));
-CREATE INDEX biogas_upgraders_geog_idx ON biogas_upgraders USING GIST ((geom::geography));
-CREATE INDEX waste_generators_state_idx ON waste_generators (state_code);
+ALTER TABLE physical_sites                         ADD PRIMARY KEY (site_id);
+ALTER TABLE waste_generators                       ADD PRIMARY KEY (facility_id);
+ALTER TABLE biogas_upgraders_and_offtakers         ADD PRIMARY KEY (upgrader_id);
+ALTER TABLE municipal_organics_programs_and_audits ADD PRIMARY KEY (record_id);
+ALTER TABLE municipal_organics_processors          ADD PRIMARY KEY (processor_id);
+
+CREATE INDEX waste_generators_geog_idx  ON waste_generators USING GIST ((geom::geography));
+CREATE INDEX biogas_upgraders_geog_idx  ON biogas_upgraders_and_offtakers USING GIST ((geom::geography));
+CREATE INDEX muni_programs_geog_idx     ON municipal_organics_programs_and_audits USING GIST ((geom::geography));
 ```
 
-### 4b. Alternative: explicit `CREATE TABLE` + CSV (generators)
+---
+
+## 5. Sample PostGIS Query: Uncertainty-Aware Cross-State 30 km Screen
+
+Note:
+- **No `state_code` filter** -> matching sites across state borders are always returned.
+- Uses `ST_DWithin(geom::geography, origin, 30000 + location_uncertainty_km * 1000)` so centroids whose uncertainty overlaps the 30 km boundary are returned and marked `distance_uncertain = TRUE`.
+- Joins `generator_feedstock_streams` (not single-species `primary_feedstock_id`) so mixed-species farms compute exact species-level yields and `unknown_waste_stream` contributes `NULL` (not fabricated stillage gas!).
+- Never sums `reported_gas_flow_scfm_equiv` across multi-project landfills (`can_sum_site_flows = FALSE`) and reports `confirmed_offtake_capacity_scfm` separately from `reported_gas_flow_scfm_equiv`.
 
 ```sql
-CREATE TABLE waste_generators_csv (
-  facility_id text PRIMARY KEY, name text, state_code char(2), county text,
-  lat double precision NOT NULL, lon double precision NOT NULL,
-  facility_category text, primary_feedstock_id text,
-  estimated_wet_tons_per_year double precision, data_source text, confidence_level text,
-  location_confidence text, volume_confidence text, location_precision text,
-  location_uncertainty_km double precision, volume_basis text,
-  volume_low_tons_per_year double precision, volume_high_tons_per_year double precision,
-  naics_code text, naics_description text, address text, city text,
-  animal_count integer, has_existing_digester boolean,
-  geom geometry(Point, 4326) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(lon, lat), 4326)) STORED
-);
-\copy waste_generators_csv (facility_id,name,state_code,county,lat,lon,facility_category,primary_feedstock_id,estimated_wet_tons_per_year,data_source,confidence_level,location_confidence,volume_confidence,location_precision,location_uncertainty_km,volume_basis,volume_low_tons_per_year,volume_high_tons_per_year,naics_code,naics_description,address,city,animal_count,has_existing_digester) FROM 'waste_generators.csv' CSV HEADER
-CREATE INDEX waste_generators_csv_gix ON waste_generators_csv USING GIST (geom);
-```
-
-### 4c. Feedstock and policy tables (JSON → SQL via `psql`)
-
-```sql
-\set specs `cat feedstock_biogas_specs.json`
-CREATE TABLE feedstock_biogas_specs AS
-SELECT key AS feedstock_id,
-       value->>'display_name'                                     AS display_name,
-       (value->>'total_solids_pct')::numeric                      AS total_solids_pct,
-       (value->>'volatile_solids_pct_of_ts')::numeric             AS volatile_solids_pct_of_ts,
-       (value->>'bmp_m3_ch4_per_ton_vs')::numeric                 AS bmp_m3_ch4_per_ton_vs,
-       value->>'recommended_regime'                               AS recommended_regime,
-       (value->>'thermal_demand_kwh_th_per_ton_wet')::numeric     AS thermal_demand_kwh_th_per_ton_wet,
-       (value->>'hrt_days')::numeric                              AS hrt_days,
-       (value->>'digestate_yield_ton_per_ton_wet')::numeric       AS digestate_yield_ton_per_ton_wet,
-       (value->>'derived_ch4_m3_per_ton_wet')::numeric            AS derived_ch4_m3_per_ton_wet,
-       (value->>'derived_biogas_m3_per_ton_wet')::numeric         AS derived_biogas_m3_per_ton_wet,
-       value->>'datacenter_water_compatibility'                   AS datacenter_water_compatibility,
-       value->>'literature_source'                                AS literature_source,
-       value->>'confidence_level'                                 AS confidence_level
-FROM jsonb_each(:'specs'::jsonb);
-ALTER TABLE feedstock_biogas_specs ADD PRIMARY KEY (feedstock_id);
-
-\set pol `cat us_state_biogas_policy.json`
-CREATE TABLE us_state_biogas_policy AS
-SELECT * FROM jsonb_to_recordset(:'pol'::jsonb) AS t(
-  state_code text, state_name text, has_organic_landfill_ban boolean, organic_landfill_ban_note text,
-  has_clean_fuel_standard boolean, clean_fuel_standard_name text,
-  clean_fuel_credit_usd_per_mmbtu numeric, clean_fuel_credit_usd_per_mmbtu_food_waste_rng numeric,
-  state_biogas_incentives_summary text, avg_landfill_tipping_fee_usd_per_ton numeric,
-  permitting_complexity_score int, confidence_level text);
-ALTER TABLE us_state_biogas_policy ADD PRIMARY KEY (state_code);
-
-ALTER TABLE waste_generators ADD FOREIGN KEY (primary_feedstock_id) REFERENCES feedstock_biogas_specs(feedstock_id);
-ALTER TABLE waste_generators ADD FOREIGN KEY (state_code) REFERENCES us_state_biogas_policy(state_code);
-ALTER TABLE biogas_upgraders ADD FOREIGN KEY (state_code) REFERENCES us_state_biogas_policy(state_code);
-```
-
-## 5. Sample query: everything within 30 km of a data center
-
-Replace `:dc_lat`, `:dc_lon` (e.g. `psql -v dc_lat=39.0438 -v dc_lon=-77.4874`). Geography casts give a true-metre radius and use the GiST indexes from §4a.
-
-**Query 1 — generators within 30 km, with per-site potential and a totals row**
-
-```sql
-WITH dc AS (
-  SELECT ST_SetSRID(ST_MakePoint(:dc_lon, :dc_lat), 4326)::geography AS g
+-- Query 1: Waste generators within 30 km of a candidate digester/DC site (with uncertainty & species-level streams)
+WITH origin AS (
+  SELECT ST_SetSRID(ST_MakePoint(:dig_lon, :dig_lat), 4326)::geography AS g,
+         :origin_unc_km::double precision AS unc_km,
+         30.0::double precision AS radius_km
 ),
-gens AS (
-  SELECT w.facility_id, w.name, w.facility_category, w.primary_feedstock_id,
-         w.estimated_wet_tons_per_year AS tons,
-         w.location_uncertainty_km,
-         ROUND((ST_Distance(w.geom::geography, dc.g) / 1000)::numeric, 1)                 AS km,
-         w.estimated_wet_tons_per_year * f.derived_ch4_m3_per_ton_wet                     AS ch4_m3_per_year,
-         w.estimated_wet_tons_per_year * f.derived_biogas_m3_per_ton_wet                  AS biogas_m3_per_year,
-         w.estimated_wet_tons_per_year * f.thermal_demand_kwh_th_per_ton_wet / 1000.0     AS heat_mwh_th_per_year
+cand AS (
+  SELECT w.facility_id, w.site_id, w.name, w.state_code, w.facility_category,
+         w.primary_feedstock_id, w.feedstock_availability_status,
+         w.estimated_generation_wet_tonnes_per_year AS gross_wet_t_yr,
+         ROUND((ST_Distance(w.geom::geography, o.g) / 1000.0)::numeric, 2) AS straight_line_km,
+         NULL::numeric AS route_distance_km,
+         ROUND((w.location_uncertainty_km + o.unc_km)::numeric, 2) AS combined_unc_km,
+         CASE
+           WHEN (ST_Distance(w.geom::geography, o.g) / 1000.0) + w.location_uncertainty_km + o.unc_km <= o.radius_km
+             THEN 'within_radius_confident'
+           ELSE 'boundary_overlap_uncertain'
+         END AS within_radius_status,
+         ((ST_Distance(w.geom::geography, o.g) / 1000.0) + w.location_uncertainty_km + o.unc_km > o.radius_km) AS distance_uncertain
   FROM waste_generators w
-  JOIN feedstock_biogas_specs f ON f.feedstock_id = w.primary_feedstock_id
-  CROSS JOIN dc
-  WHERE ST_DWithin(w.geom::geography, dc.g, 30000)
+  CROSS JOIN origin o
+  WHERE ST_DWithin(w.geom::geography, o.g, (o.radius_km + o.unc_km + w.location_uncertainty_km) * 1000.0)
 )
-SELECT COALESCE(facility_id, 'TOTAL')                       AS facility_id,
-       MAX(name)                                            AS name,
-       MAX(facility_category)                               AS facility_category,
-       MIN(km)                                              AS km,
-       ROUND(SUM(tons))                                     AS wet_tons_per_year,
-       ROUND(SUM(ch4_m3_per_year))                          AS ch4_m3_per_year,
-       ROUND(SUM(biogas_m3_per_year))                       AS biogas_m3_per_year,
-       ROUND(SUM(ch4_m3_per_year) * 0.03572)                AS ch4_mmbtu_per_year,
-       ROUND(SUM(heat_mwh_th_per_year))                     AS digester_heat_demand_mwh_th_per_year,
-       ROUND(SUM(heat_mwh_th_per_year) / 8.76)              AS avg_heat_load_kw_th
-FROM gens
-GROUP BY ROLLUP (facility_id)
-ORDER BY (facility_id IS NULL), km;
+SELECT c.*,
+       ROUND(SUM(s.estimated_generation_wet_tonnes_per_year * f.derived_ch4_nm3_per_wet_tonne)::numeric, 0) AS modeled_gross_ch4_nm3_yr,
+       ROUND(SUM(s.estimated_generation_wet_tonnes_per_year * f.modeled_preheat_kwh_th_per_wet_tonne_ref / 1000.0)::numeric, 1) AS modeled_preheat_mwh_th_yr,
+       ROUND(SUM(s.estimated_generation_wet_tonnes_per_year * f.modeled_maintenance_loss_kwh_th_per_wet_tonne_ref / 1000.0)::numeric, 1) AS modeled_maint_mwh_th_yr
+FROM cand c
+JOIN generator_feedstock_streams s ON s.facility_id = c.facility_id
+JOIN feedstock_biogas_specs f ON f.feedstock_id = s.feedstock_id
+GROUP BY c.facility_id, c.site_id, c.name, c.state_code, c.facility_category, c.primary_feedstock_id,
+         c.feedstock_availability_status, c.gross_wet_t_yr, c.straight_line_km, c.route_distance_km,
+         c.combined_unc_km, c.within_radius_status, c.distance_uncertain
+ORDER BY c.straight_line_km;
+
+-- Query 2: Upgrader leads within 30 km (never sums multi-project landfill flows; keeps Scenario B gated)
+WITH origin AS (
+  SELECT ST_SetSRID(ST_MakePoint(:dig_lon, :dig_lat), 4326)::geography AS g, 30.0::double precision AS radius_km
+)
+SELECT u.upgrader_id, u.site_id, u.name, u.state_code, u.operational_status,
+       u.offtake_role_status, u.scenario_b_eligible,
+       u.reported_gas_flow_scfm_equiv, u.design_upgrading_capacity_scfm,
+       u.spare_upgrading_capacity_scfm, u.confirmed_offtake_capacity_scfm,
+       u.can_sum_site_flows,
+       ROUND((ST_Distance(u.geom::geography, o.g) / 1000.0)::numeric, 2) AS straight_line_km,
+       ((ST_Distance(u.geom::geography, o.g) / 1000.0) + u.location_uncertainty_km > o.radius_km) AS distance_uncertain
+FROM biogas_upgraders_and_offtakers u
+CROSS JOIN origin o
+WHERE ST_DWithin(u.geom::geography, o.g, (o.radius_km + u.location_uncertainty_km) * 1000.0)
+ORDER BY straight_line_km;
 ```
-
-`avg_heat_load_kw_th` = annual MWh_th ÷ 8,760 h × 1,000, i.e. the average thermal load the 60 °C/40 °C loop must supply to the digesters. Treat `location_uncertainty_km` as each point's positional error.
-
-**Query 2 — existing upgraders / offtakers within 30 km**
-
-```sql
-SELECT u.upgrader_id, u.name, u.facility_type, u.end_use, u.operational_status,
-       u.raw_biogas_capacity_scfm, u.confidence_level,
-       ROUND((ST_Distance(u.geom::geography, p.g) / 1000)::numeric, 1) AS km
-FROM biogas_upgraders u
-CROSS JOIN (SELECT ST_SetSRID(ST_MakePoint(:dc_lon, :dc_lat), 4326)::geography AS g) p
-WHERE ST_DWithin(u.geom::geography, p.g, 30000)
-ORDER BY km;
-```
-
-## 6. MapLibre tips
-
-* Serve `waste_generators` and `biogas_upgraders` as vector tiles (`ST_AsMVT`) or load the GeoJSON directly (1.4 MB + 0.4 MB, fine for MapLibre).
-* Style by `confidence_level`, draw uncertainty circles from `location_uncertainty_km`, and show `data_source` in popups.

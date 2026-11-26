@@ -1,27 +1,42 @@
-"""Write biogas_data_package/build_manifest.json: source endpoints + status + filter thresholds (provenance for the dev team)."""
-import json
-import time
-
-from common import PKG, RAW, STATUS_FILE, write_json
+"""Write biogas_data_package/build_manifest.json with full source provenance, hashes, counts, and remaining unknowns (P2-11)."""
+from common import (
+    RAW,
+    REGISTRY_FILE,
+    STATUS_FILE,
+    get_build_timestamp_utc,
+    get_pkg_dir,
+    read_json,
+    write_json,
+)
 
 
 def main():
-    status = json.loads(STATUS_FILE.read_text()) if STATUS_FILE.exists() else {}
-    # collapse per-page ArcGIS entries
+    pkg = get_pkg_dir()
     manifest = {
-        "built_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "endpoints": status,
-        "filters": json.loads((RAW / "generator_filter_log.json").read_text()) if (RAW / "generator_filter_log.json").exists() else {},
-        "known_limitations": [
-            "Probed and rejected: geopub.epa.gov/arcgis/rest/services/Generators_Map_3_1 returns HTTP 404 'Service not found'; the canonical EPA_GEO ArcGIS Online host (services.arcgis.com/cJ9YHowT8TU7DUyn) is used instead.",
-            "AgSTAR publishes no coordinates; farm/digester locations are Census place/county centroids (see location_precision, location_uncertainty_km).",
-            "Livestock generators cover only AgSTAR-listed operations: no national public CAFO dataset with head counts exists, so CAFOs without digesters are NOT included.",
-            "EFOM volumes are EPA modeled estimates (employee-based), not metered waste; corporate-wide artifacts above 250,000 t/yr were removed.",
-            "AgSTAR file at the EPA URL is the most recent published xlsx; check the EPA page for newer releases.",
-            "Policy values, economics and engineering factors are curated estimates, not live market data.",
+        "package_version": "2.0.0",
+        "built_at_utc": get_build_timestamp_utc(),
+        "source_registry": read_json(REGISTRY_FILE) if REGISTRY_FILE.exists() else {},
+        "endpoint_status": read_json(STATUS_FILE) if STATUS_FILE.exists() else {},
+        "filter_and_merge_counts": {
+            "generators": read_json(RAW / "generator_filter_log.json") if (RAW / "generator_filter_log.json").exists() else {},
+            "upgraders": read_json(RAW / "upgrader_filter_log.json") if (RAW / "upgrader_filter_log.json").exists() else {},
+            "municipal_organics": read_json(RAW / "municipal_organics_log.json") if (RAW / "municipal_organics_log.json").exists() else {},
+            "efom_merge_clusters": len(read_json(RAW / "efom_merge_audit.json")) if (RAW / "efom_merge_audit.json").exists() else 0,
+        },
+        "explicit_remaining_unknowns": [
+            "Collectible, contracted, and uncommitted feedstock tonnes are unknown (null) for all EFOM and AgSTAR generators without site-level waste audits and hauler contracts.",
+            "Existing third-party biogas acceptance and spare upgrading capacity are unknown (null) for all 483 upgrader leads; Scenario B has zero confirmed offtake capacity until verified.",
+            "Non-AgSTAR CAFOs (livestock farms without an existing/under-construction digester) are absent because no national public CAFO head-count dataset exists.",
+            "EFOM food/beverage tonnages are employee-based modeled estimates (not metered); NAICS 312111 (soft drinks), 311999, 311942, 311930, and 311920 remain unclassified (`unknown_waste_stream`) pending site audit.",
+            "AgSTAR farm locations are Census place/cousub/county centroids (not parcel-verified coordinates); uncertainty intervals overlap search boundaries and are flagged `distance_uncertain`.",
+            "Measured municipal organics collection tonnage is present for 5 substate jurisdictions (NYC, Seattle, Cambridge MA, Ramsey County MN, Providence RI); all other US geographies are explicitly flagged `none_in_package`.",
+            "Data-center recoverable thermal power, supply/return temperatures, and seasonal availability are not in this package and remain `heat_supply_unverified` until paired with verified data-center telemetry.",
+            "Route distances (road trucking / pipe trenching) are `null` (`unrouted`) unless computed by a routing engine; straight-line distances are never substituted as route distances.",
+            "State organics-ban and clean-fuel-standard status is `unknown` for states not individually statute-audited; New Mexico CTFP is active (effective 2026-04-01) with unestablished spot credit price (`null`); permitting complexity has no official national index (`null`).",
+            "All policy credits (RINs, 45Z, LCFS/CFP/CFS/CTFP), tipping-fee revenues, and digestate sales default to unconfirmed (`enabled_by_default = false`).",
         ],
     }
-    write_json(PKG / "build_manifest.json", manifest)
+    write_json(pkg / "build_manifest.json", manifest)
     print("build_manifest.json written")
 
 

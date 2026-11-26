@@ -1,23 +1,194 @@
 {
-  "built_at_utc": "2026-11-26T19:01:29Z",
-  "endpoints": {
+  "package_version": "2.0.0",
+  "built_at_utc": "2026-11-26T21:38:20Z",
+  "source_registry": {
+    "efom_food_mfg": {
+      "file": "efom_food_mfg.geojson",
+      "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Generators_Map_3_1/FeatureServer/70/query",
+      "raw_row_count": 43738,
+      "expected_row_count": 43738,
+      "sha256": "909817d94c0adb62a9943bb64fa72724f45a079e1f6cad64c0c75bb30f0571a6",
+      "bytes": 18869879,
+      "retrieved_at_utc": "2026-11-26T21:27:25Z"
+    },
+    "agstar": {
+      "file": "agstar.xlsx",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/agstar-livestock-ad-database.xlsx",
+      "http_last_modified": "Thu, 24 Jul 2025 16:36:50 GMT",
+      "sheet_row_counts": {
+        "Operational and Construction": 473
+      },
+      "raw_row_count": 473,
+      "sha256": "e74647b7cacc29155d9fb3a82485ce0ef9d6483eef94ca760fd3695024fdf7df",
+      "bytes": 98977,
+      "retrieved_at_utc": "2026-11-26T21:27:26Z"
+    },
+    "lmop": {
+      "file": "lmop.xlsx",
+      "url": "https://www.epa.gov/system/files/documents/2024-09/lmopcompositedata.xlsx",
+      "http_last_modified": "Fri, 20 Sep 2024 16:32:56 GMT",
+      "sheet_row_counts": {
+        "LMOP Database": 3399
+      },
+      "raw_row_count": 3399,
+      "sha256": "f6c5354c244e5b2319df94ce4f4b44bc440566ed218f4e734ab31cab0f28466b",
+      "bytes": 1465367,
+      "retrieved_at_utc": "2026-11-26T21:27:27Z"
+    },
+    "gaz_place": {
+      "file": "gaz_place.txt",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_place_national.zip",
+      "http_last_modified": "Tue, 26 Sep 2023 13:32:25 GMT",
+      "raw_row_count": 32329,
+      "sha256": "ac101507007c207bda757db7ea2aff36007b133f449ba1c97cdc4380828dbe25",
+      "bytes": 6498405,
+      "retrieved_at_utc": "2026-11-26T21:27:29Z"
+    },
+    "gaz_county": {
+      "file": "gaz_county.txt",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_counties_national.zip",
+      "http_last_modified": "Tue, 26 Sep 2023 13:32:24 GMT",
+      "raw_row_count": 3222,
+      "sha256": "b0aecde6748947236e931faeb6a619b89aea0346e54a454239aac76abcd2ef82",
+      "bytes": 647830,
+      "retrieved_at_utc": "2026-11-26T21:27:30Z"
+    },
+    "gaz_cousub": {
+      "file": "gaz_cousub.txt",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_cousubs_national.zip",
+      "http_last_modified": "Tue, 26 Sep 2023 13:32:25 GMT",
+      "raw_row_count": 36434,
+      "sha256": "1d0c55ad8201e1ddb69bbaba59025330ceb593c8332683c004fe7266f8b00c40",
+      "bytes": 7323618,
+      "retrieved_at_utc": "2026-11-26T21:27:31Z"
+    },
+    "efom_sso_communities": {
+      "file": "efom_sso_communities.geojson",
+      "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Recipients_Map_3_1/FeatureServer/100/query",
+      "raw_row_count": 275,
+      "expected_row_count": 275,
+      "sha256": "316d72f6c1c42d513483b71c60f1b4f3dbe7708d89c101211eb2349cafdf0a7f",
+      "bytes": 10256225,
+      "retrieved_at_utc": "2026-11-26T21:27:36Z"
+    },
+    "efom_ad_facilities": {
+      "file": "efom_ad_facilities.geojson",
+      "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Recipients_Map_3_1/FeatureServer/101/query",
+      "raw_row_count": 1850,
+      "expected_row_count": 1850,
+      "sha256": "8621bfd07ae16ede7b5a46960d0e98e291a665d7320d1dbd123ae9d25cf58c4e",
+      "bytes": 974150,
+      "retrieved_at_utc": "2026-11-26T21:27:38Z"
+    },
+    "efom_composting_facilities": {
+      "file": "efom_composting_facilities.geojson",
+      "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Recipients_Map_3_1/FeatureServer/102/query",
+      "raw_row_count": 5152,
+      "expected_row_count": 5152,
+      "sha256": "21f482fa7f5b0d2179ba988134f5615e5082179dd828fee4e25546e7d4c06227",
+      "bytes": 2902044,
+      "retrieved_at_utc": "2026-11-26T21:27:44Z"
+    },
+    "epa_tipping_fees_2020": {
+      "file": "epa_tipping_fees_2020.json",
+      "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/State-Level_Recycling_Policies_2022/FeatureServer/1/query",
+      "raw_row_count": 50,
+      "expected_row_count": 50,
+      "sha256": "20e1059d2c35707e294d20bdbb088860e8933341301e0795fe0843e827119eee",
+      "bytes": 15255,
+      "retrieved_at_utc": "2026-11-26T21:27:46Z"
+    },
+    "muni_nyc_dsny_2025": {
+      "file": "muni_nyc_dsny_2025.json",
+      "url": "https://data.cityofnewyork.us/resource/ebb7-mvp5.json",
+      "params": {
+        "$select": "borough, count(*) as n_rows, sum(resorganicstons) as res_tons, sum(schoolorganictons) as school_tons, sum(leavesorganictons) as leaf_tons, sum(otherorganicstons) as other_tons",
+        "$where": "month like '2025%'",
+        "$group": "borough"
+      },
+      "raw_row_count": 5,
+      "sha256": "bf6162808986f94c799fcb65198ef7d08c2a7ce337daa6f5d621856c68e04362",
+      "bytes": 709,
+      "retrieved_at_utc": "2026-11-26T21:27:47Z"
+    },
+    "muni_nyc_dep_codigestion": {
+      "file": "muni_nyc_dep_codigestion.json",
+      "url": "https://data.cityofnewyork.us/resource/b3mq-yvvr.json",
+      "params": {
+        "$limit": 500,
+        "$order": "year DESC"
+      },
+      "raw_row_count": 38,
+      "sha256": "6631e53c229be02dc14d42bd541ea2510f54357847ee682d635542868ebdca5f",
+      "bytes": 10191,
+      "retrieved_at_utc": "2026-11-26T21:27:48Z"
+    },
+    "muni_seattle_spu_2025": {
+      "file": "muni_seattle_spu_2025.json",
+      "url": "https://cos-data.seattle.gov/resource/293h-ej5h.json",
+      "params": {
+        "$select": "year, sector, commodity, sum(tons) as tons",
+        "$where": "year='2025' AND commodity='Organics'",
+        "$group": "year,sector,commodity"
+      },
+      "raw_row_count": 1,
+      "sha256": "2f4f0d25a699ed3c7b8cf70f51dbd7b960d3976a1dde943e20049ada6de86976",
+      "bytes": 117,
+      "retrieved_at_utc": "2026-11-26T21:27:49Z"
+    },
+    "muni_cambridge_ma_2024": {
+      "file": "muni_cambridge_ma_2024.json",
+      "url": "https://data.cambridgema.gov/resource/a249-j2dd.json",
+      "params": {
+        "$where": "date >= '2024-01-01T00:00:00' AND date < '2025-01-01T00:00:00'",
+        "$limit": 24
+      },
+      "raw_row_count": 24,
+      "sha256": "5d7ad62edd397677ee4aa0728327785512cdafb5de2c09661954c0d0f87a9b8a",
+      "bytes": 7014,
+      "retrieved_at_utc": "2026-11-26T21:27:50Z"
+    },
+    "muni_ramsey_mn": {
+      "file": "muni_ramsey_mn.json",
+      "url": "https://data.ramseycountymn.gov/resource/ray2-jmyf.json",
+      "params": {
+        "$limit": 100
+      },
+      "raw_row_count": 18,
+      "sha256": "243022ef003baf8c742d977ce13de1c3d96f8c81851accf396a3b014ced359a6",
+      "bytes": 4558,
+      "retrieved_at_utc": "2026-11-26T21:27:58Z"
+    },
+    "muni_providence_ri": {
+      "file": "muni_providence_ri.json",
+      "url": "https://data.providenceri.gov/resource/mr3j-eu43.json",
+      "params": {
+        "$limit": 100
+      },
+      "raw_row_count": 11,
+      "sha256": "4c6c52aacbe7f9974622f4160c273de753f116e98dda6a987f8566f312d34b2f",
+      "bytes": 3779,
+      "retrieved_at_utc": "2026-11-26T21:27:59Z"
+    }
+  },
+  "endpoint_status": {
     "arcgis:efom_food_mfg": {
       "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Generators_Map_3_1/FeatureServer/70/query",
       "ok": true,
       "note": "HTTP 200",
-      "ts": "2026-11-26T20:53:57"
+      "ts": "2026-11-26T21:27:25Z"
     },
     "AgSTAR xlsx": {
       "url": "https://www.epa.gov/sites/default/files/2020-10/agstar-livestock-ad-database.xlsx",
       "ok": true,
       "note": "HTTP 200",
-      "ts": "2026-11-26T20:53:58"
+      "ts": "2026-11-26T21:27:25Z"
     },
     "LMOP xlsx": {
       "url": "https://www.epa.gov/system/files/documents/2024-09/lmopcompositedata.xlsx",
       "ok": true,
       "note": "HTTP 200",
-      "ts": "2026-11-26T20:54:00"
+      "ts": "2026-11-26T21:27:27Z"
     },
     "Census gazetteer places": {
       "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_place_national.zip",
@@ -30,30 +201,184 @@
       "ok": true,
       "note": "HTTP 200",
       "ts": "2026-11-26T20:54:02"
-    }
-  },
-  "filters": {
-    "efom": {
-      "no_estimate": 4267,
-      "excluded_naics": 17406,
-      "small": 20981,
-      "corporate_artifact": 24,
-      "bad_geo_or_state": 2,
-      "duplicate_site": 81
     },
-    "agstar": {
-      "research": 5,
-      "no_volume": 25,
-      "no_location": 6,
-      "other_state": 0
+    "arcgis_count:efom_food_mfg": {
+      "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Generators_Map_3_1/FeatureServer/70/query",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:26:48Z"
+    },
+    "Census Gazetteer Places 2023": {
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_place_national.zip",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:29Z"
+    },
+    "Census Gazetteer Counties 2023": {
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_counties_national.zip",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:30Z"
+    },
+    "Census Gazetteer County Subdivisions 2023": {
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_cousubs_national.zip",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:31Z"
+    },
+    "arcgis_count:efom_sso_communities": {
+      "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Recipients_Map_3_1/FeatureServer/100/query",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:32Z"
+    },
+    "arcgis:efom_sso_communities": {
+      "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Recipients_Map_3_1/FeatureServer/100/query",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:36Z"
+    },
+    "arcgis_count:efom_ad_facilities": {
+      "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Recipients_Map_3_1/FeatureServer/101/query",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:37Z"
+    },
+    "arcgis:efom_ad_facilities": {
+      "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Recipients_Map_3_1/FeatureServer/101/query",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:38Z"
+    },
+    "arcgis_count:efom_composting_facilities": {
+      "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Recipients_Map_3_1/FeatureServer/102/query",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:39Z"
+    },
+    "arcgis:efom_composting_facilities": {
+      "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Recipients_Map_3_1/FeatureServer/102/query",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:44Z"
+    },
+    "arcgis_count:epa_tipping_fees_2020": {
+      "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/State-Level_Recycling_Policies_2022/FeatureServer/1/query",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:45Z"
+    },
+    "arcgis:epa_tipping_fees_2020": {
+      "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/State-Level_Recycling_Policies_2022/FeatureServer/1/query",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:46Z"
+    },
+    "socrata:muni_nyc_dsny_2025": {
+      "url": "https://data.cityofnewyork.us/resource/ebb7-mvp5.json",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:47Z"
+    },
+    "socrata:muni_nyc_dep_codigestion": {
+      "url": "https://data.cityofnewyork.us/resource/b3mq-yvvr.json",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:48Z"
+    },
+    "socrata:muni_seattle_spu_2025": {
+      "url": "https://cos-data.seattle.gov/resource/293h-ej5h.json",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:49Z"
+    },
+    "socrata:muni_cambridge_ma_2024": {
+      "url": "https://data.cambridgema.gov/resource/a249-j2dd.json",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:50Z"
+    },
+    "socrata:muni_ramsey_mn": {
+      "url": "https://data.ramseycountymn.gov/resource/ray2-jmyf.json",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:58Z"
+    },
+    "socrata:muni_providence_ri": {
+      "url": "https://data.providenceri.gov/resource/mr3j-eu43.json",
+      "ok": true,
+      "note": "HTTP 200",
+      "ts": "2026-11-26T21:27:59Z"
     }
   },
-  "known_limitations": [
-    "Probed and rejected: geopub.epa.gov/arcgis/rest/services/Generators_Map_3_1 returns HTTP 404 'Service not found'; the canonical EPA_GEO ArcGIS Online host (services.arcgis.com/cJ9YHowT8TU7DUyn) is used instead.",
-    "AgSTAR publishes no coordinates; farm/digester locations are Census place/county centroids (see location_precision, location_uncertainty_km).",
-    "Livestock generators cover only AgSTAR-listed operations: no national public CAFO dataset with head counts exists, so CAFOs without digesters are NOT included.",
-    "EFOM volumes are EPA modeled estimates (employee-based), not metered waste; corporate-wide artifacts above 250,000 t/yr were removed.",
-    "AgSTAR file at the EPA URL is the most recent published xlsx; check the EPA page for newer releases.",
-    "Policy values, economics and engineering factors are curated estimates, not live market data."
+  "filter_and_merge_counts": {
+    "generators": {
+      "efom": {
+        "raw_input_rows": 43738,
+        "no_estimate": 4267,
+        "excluded_naics": 17406,
+        "below_min_threshold_1000_short_tons": 20981,
+        "corporate_artifact_above_250k_short_tons": 24,
+        "bad_geo_or_non_us51": 2,
+        "merged_exact_address_naics6": 66
+      },
+      "efom_kept": 992,
+      "agstar": {
+        "raw_input_rows": 473,
+        "research_project": 5,
+        "no_head_count_or_backcalc_volume": 25,
+        "no_location_match": 0,
+        "non_us51_state": 0,
+        "backcalc_rows_used": 0
+      },
+      "agstar_kept": 443,
+      "total_generators": 1435,
+      "total_feedstock_streams": 1446
+    },
+    "upgraders": {
+      "lmop": {
+        "raw_lmop_rows": 3399,
+        "rng_category_rows": 264,
+        "excluded_status_shutdown_or_candidate": 36,
+        "bad_geo_or_non_us51": 1
+      },
+      "lmop_kept": 227,
+      "agstar": {
+        "raw_agstar_rows": 473,
+        "not_rng_or_cng_end_use": 215,
+        "no_location_match": 0,
+        "non_us51_state": 0
+      },
+      "agstar_kept": 258,
+      "total_upgraders": 485
+    },
+    "municipal_organics": {
+      "measured_socrata_records": 10,
+      "epa_sso": {
+        "raw_rows": 275,
+        "dropped_bad_state_or_geom": 0,
+        "kept": 275
+      },
+      "epa_processors": {
+        "composting_raw": 5152,
+        "composting_kept": 5140,
+        "ad_raw": 1850,
+        "ad_non_agstar_kept": 1380,
+        "dropped_bad_geo_or_state": 13
+      }
+    },
+    "efom_merge_clusters": 56
+  },
+  "explicit_remaining_unknowns": [
+    "Collectible, contracted, and uncommitted feedstock tonnes are unknown (null) for all EFOM and AgSTAR generators without site-level waste audits and hauler contracts.",
+    "Existing third-party biogas acceptance and spare upgrading capacity are unknown (null) for all 483 upgrader leads; Scenario B has zero confirmed offtake capacity until verified.",
+    "Non-AgSTAR CAFOs (livestock farms without an existing/under-construction digester) are absent because no national public CAFO head-count dataset exists.",
+    "EFOM food/beverage tonnages are employee-based modeled estimates (not metered); NAICS 312111 (soft drinks), 311999, 311942, 311930, and 311920 remain unclassified (`unknown_waste_stream`) pending site audit.",
+    "AgSTAR farm locations are Census place/cousub/county centroids (not parcel-verified coordinates); uncertainty intervals overlap search boundaries and are flagged `distance_uncertain`.",
+    "Measured municipal organics collection tonnage is present for 5 substate jurisdictions (NYC, Seattle, Cambridge MA, Ramsey County MN, Providence RI); all other US geographies are explicitly flagged `none_in_package`.",
+    "Data-center recoverable thermal power, supply/return temperatures, and seasonal availability are not in this package and remain `heat_supply_unverified` until paired with verified data-center telemetry.",
+    "Route distances (road trucking / pipe trenching) are `null` (`unrouted`) unless computed by a routing engine; straight-line distances are never substituted as route distances.",
+    "State organics-ban and clean-fuel-standard status is `unknown` for states not individually statute-audited; New Mexico CTFP is active (effective 2026-04-01) with unestablished spot credit price (`null`); permitting complexity has no official national index (`null`).",
+    "All policy credits (RINs, 45Z, LCFS/CFP/CFS/CTFP), tipping-fee revenues, and digestate sales default to unconfirmed (`enabled_by_default = false`)."
   ]
 }

@@ -4,11 +4,31 @@ import test from 'node:test';
 import { containingState, pinPositions, statePath, stateProjection, stateRings } from '../app/states.js';
 import { spirulinaScreen } from '../app/evidence.js';
 import { markerPosition, savedGoogleKey, saveGoogleKey, stateBounds } from '../app/google-map.js';
+import { markerGlyph, nearestHeatSource } from '../app/industrial-heat.js';
 
 const load = async (file) => JSON.parse(await readFile(new URL('../' + file, import.meta.url), 'utf8'));
 const states = stateRings(await load('data/us-states.topojson'));
 const snapshot = await load('data/us-sites.json');
 const { sidestreams } = await load('assumptions.json');
+
+test('industrial inventory links only the documented connection to verified transfer capacity', async () => {
+  const { locations, pairings, clevelandScenario } = await load('data/industrial-heat-atlas.json');
+  const byId = new Map(locations.map((site) => [site.id, site]));
+  assert.equal(byId.size, locations.length);
+  for (const pair of pairings) {
+    assert.ok(byId.has(pair.heatSource) && byId.has(pair.heatUser));
+    assert.equal(pair.maxTransferMw != null, pair.status === 'documented_operating');
+  }
+  const steel = locations.filter(({ kind }) => kind === 'steel-heat-user');
+  assert.equal(steel.length, 73);
+  const mappedCenters = [...snapshot.sites, ...locations.filter(({ kind }) => kind === 'district-data-center')];
+  for (const site of steel) {
+    assert.equal(site.status, 'historical_reporter');
+    assert.ok(Number.isFinite(nearestHeatSource(site, mappedCenters)?.km));
+  }
+  assert.equal(markerGlyph(byId.get(clevelandScenario.site)), 'pick');
+  assert.ok(pairings.every(({ heatUser }) => heatUser !== clevelandScenario.site));
+});
 
 test('Google Maps key survives a fresh tab only with browser persistence enabled', () => {
   const storage = () => {
@@ -91,9 +111,10 @@ test('solar evidence explains the check without granting eligibility from a loca
   const rule = sidestreams.spirulina;
   const passesSolar = spirulinaScreen(rule, 5.2, 'Census place reference point', undefined, 4);
   assert.equal(passesSolar.status, 'unknown');
-  assert.match(passesSolar.checks[0][1], /meets the 3.5/);
-  assert.match(passesSolar.checks[2][1], /4 monitoring records/);
+  assert.equal(passesSolar.solarPass, true);
+  assert.equal(passesSolar.checks[0].note, '✓ 3.50 minimum');
+  assert.equal(passesSolar.checks[2].value, 4);
   assert.equal(spirulinaScreen(rule, 3, 'Census place reference point').status, 'unknown');
   assert.equal(spirulinaScreen(rule, 3, 'campus').status, 'ineligible');
-  assert.match(spirulinaScreen(rule, null, 'campus').checks[0][1], /No solar reading/);
+  assert.equal(spirulinaScreen(rule, null, 'campus').checks[0].value, null);
 });

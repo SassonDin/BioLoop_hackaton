@@ -1,10 +1,11 @@
 import { economics, evaluateDemo } from './evaluation.js';
 import { icon } from './icons.js';
 
-const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
-const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-const compact = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2 });
-const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 2 });
+const decimals = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+const number = new Intl.NumberFormat('en-US', decimals);
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', ...decimals });
+const compact = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', ...decimals });
+const percent = new Intl.NumberFormat('en-US', { style: 'percent', ...decimals });
 const statuses = { eligible: 'Eligible', ineligible: 'Ineligible', unknown: 'Insufficient data' };
 
 function element(tag, className, content) {

@@ -1,16 +1,23 @@
 import { sizePond, waterHeatingMw } from './spirulina.js';
+import { icon } from './icons.js';
 
-const format = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+const format = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export function pondPanel({ el, link, site, climate, config, approachC }) {
   const model = config.pond_screen;
   const section = el('section', '', 'pond-model');
-  section.append(el('h4', `${model.target_c}°C pond sizing`));
-  const ambient = el('p', Number.isFinite(climate?.ambientC)
-    ? `Annual average air temperature: ${format.format(climate.ambientC)}°C.`
-    : 'Annual average air temperature unavailable.', 'source');
-  if (Number.isFinite(climate?.ambientC)) ambient.append(' ', link('NASA POWER', climate.source));
-  section.append(ambient);
+  const heading = el('h4', `${format.format(model.target_c)}°C pond sizing`);
+  const pool = el('span', '', 'check-icon');
+  pool.innerHTML = icon('drop');
+  heading.prepend(pool);
+  const ambient = el('div', '', 'pond-metric');
+  ambient.append(el('strong', Number.isFinite(climate?.ambientC) ? `${format.format(climate.ambientC)}°C` : '—'));
+  ambient.append(climate?.source ? link('Annual air average', climate.source) : el('span', 'Annual air average'));
+  const loss = el('div', '', 'pond-metric');
+  const lossValue = el('strong');
+  loss.append(lossValue, el('span', 'Modeled heat loss'));
+  const metrics = el('div', '', 'pond-metrics');
+  metrics.append(ambient, loss);
 
   const fields = el('div', '', 'pond-fields');
   const addField = (group, caption, initial, min) => {
@@ -19,7 +26,14 @@ export function pondPanel({ el, link, site, climate, config, approachC }) {
     input.type = 'number';
     input.step = 'any';
     input.min = min;
-    input.value = initial;
+    input.value = Number.isFinite(initial) ? initial.toFixed(2) : '';
+    input.addEventListener('blur', () => {
+      if (!Number.isFinite(input.valueAsNumber)) return;
+      const rounded = input.valueAsNumber.toFixed(2);
+      const changed = Number(rounded) !== input.valueAsNumber;
+      input.value = rounded;
+      if (changed) input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
     label.append(input);
     group.append(label);
     return input;
@@ -30,7 +44,12 @@ export function pondPanel({ el, link, site, climate, config, approachC }) {
   const supply = addField(fields, 'Hot-water supply (°C)', referenceSupply, 0);
   const output = el('output', '', 'pond-result');
   output.setAttribute('aria-live', 'polite');
-  const source = el('p', '', 'source');
+  const areaValue = el('strong', '', 'pond-area');
+  const areaLabel = el('span', '', 'pond-area-label');
+  output.append(areaValue, areaLabel);
+  const source = el('span', '', 'pond-source');
+  const inputsHeader = el('div', '', 'pond-input-header');
+  inputsHeader.append(el('h4', 'Heat inputs'), source);
   let userInputs = false;
 
   function update() {
@@ -40,21 +59,23 @@ export function pondPanel({ el, link, site, climate, config, approachC }) {
       ambientC: climate?.ambientC, deliveredMw, supplyC,
       targetC: model.target_c, approachC, lossWm2K: model.effective_loss_w_m2_k,
     });
-    source.textContent = !userInputs
-      ? 'Workbook reference scenario. Site-specific delivered heat is unverified.'
-      : 'User-entered heat scenario. Use heat delivered at the pond after pipe and exchanger losses.';
-    const messages = {
-      unknown: 'No estimate with the available inputs.',
-      'no-heating-limit': 'The annual average meets the target. This model gives no heating-based area limit.',
-      'insufficient-heat': `0 ha supported by these heat inputs. Supply must exceed ${model.target_c + approachC}°C and delivered heat must be positive.`,
-      estimated: `${format.format(result.areaHa)} ha heat-limited surface area · modeled loss ${format.format(result.lossWm2)} W/m²`,
+    source.textContent = userInputs ? 'Your inputs' : 'Reference only';
+    areaValue.textContent = result.areaHa == null ? '—' : `${format.format(result.areaHa)} ha`;
+    const labels = {
+      unknown: 'Heat-limited area unavailable',
+      'no-heating-limit': 'No heating limit at annual average',
+      'insufficient-heat': deliveredMw === 0 ? 'No delivered heat' : `Supply must exceed ${format.format(model.target_c + approachC)}°C`,
+      estimated: 'Heat-limited pond area',
     };
-    output.textContent = messages[result.status];
+    areaLabel.textContent = labels[result.status];
+    lossValue.textContent = result.lossWm2 == null ? '—' : `${format.format(result.lossWm2)} W/m²`;
   }
 
-  fields.addEventListener('input', () => {
+  fields.addEventListener('input', (event) => {
     userInputs = true;
-    update();
+    if (event.target === heat) useWaterLoop = false;
+    if (useWaterLoop) applyWaterLoop();
+    else update();
   });
   const converter = el('details', '', 'pond-flow');
   const flowFields = el('div', '', 'pond-fields');
@@ -64,23 +85,35 @@ export function pondPanel({ el, link, site, climate, config, approachC }) {
   apply.type = 'button';
   const flowStatus = el('p', '', 'source');
   flowStatus.setAttribute('role', 'status');
-  apply.addEventListener('click', () => {
+  let useWaterLoop = false;
+  function applyWaterLoop() {
     const mw = waterHeatingMw({
       flowM3h: flow.valueAsNumber, supplyC: supply.valueAsNumber, returnC: returnWater.valueAsNumber,
       targetC: model.target_c, approachC,
     });
     if (mw === null) {
-      flowStatus.textContent = 'Enter the flow, supply and a return temperature no higher than the supply.';
+      flowStatus.textContent = 'Enter flow and valid supply and return temperatures.';
+      if (useWaterLoop) {
+        heat.value = '';
+        update();
+      }
       return;
     }
-    heat.value = mw;
+    heat.value = mw.toFixed(2);
+    useWaterLoop = true;
     userInputs = true;
-    flowStatus.textContent = 'Converted from water flow and usable temperature drop at the pond.';
+    flowStatus.textContent = `${format.format(mw)} MWth applied.`;
     update();
+  }
+  apply.addEventListener('click', applyWaterLoop);
+  flowFields.addEventListener('input', () => {
+    if (useWaterLoop) applyWaterLoop();
   });
-  converter.append(el('summary', 'Calculate MWth from water flow'), flowFields, apply, flowStatus);
-  section.append(fields, source, output, converter, el('p',
-    `Uses ${model.effective_loss_w_m2_k} W/m²·K as an uncalibrated effective loss coefficient. Annual-average screening only. Seasonal peaks, evaporation and solar gains need a separate heat balance. Buildable area also depends on land and water access.`, 'source'));
+  converter.append(el('summary', 'Calculate from water flow'), flowFields, apply, flowStatus);
+  const notes = el('details', '', 'pond-notes');
+  notes.append(el('summary', 'Model assumptions'), el('p',
+    `Use flow and hot-side supply and return temperatures measured at the pond heat exchanger. Use delivered heat after pipe losses. Site heat is unverified. The assumed loss coefficient is ${format.format(model.effective_loss_w_m2_k)} W/m²·K. Seasonal peaks, evaporation, solar gains, land and water access need separate checks.`, 'source'));
+  section.append(heading, output, metrics, inputsHeader, fields, converter, notes);
   update();
   return section;
 }

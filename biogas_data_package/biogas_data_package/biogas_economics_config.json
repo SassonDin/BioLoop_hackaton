@@ -1,304 +1,171 @@
 {
   "_meta": {
-    "currency": "USD (2024 real)",
-    "confidence_level": "estimated",
-    "warning": "Planning-grade assumptions for screening only. Replace with project quotes/market data before investment decisions.",
-    "energy_conversions": {
-      "mmbtu_per_m3_ch4_hhv": 0.03572,
-      "mj_per_mmbtu": 1055.06,
-      "scfm_per_mmscfd": 694.4,
-      "m3_per_scf": 0.0283168,
-      "gge_per_mmbtu": 8.77,
-      "rins_per_mmbtu_rng": 11.727
+    "currency": "USD (2026 real)",
+    "package_base_year": 2026,
+    "source_reference_year": 2024,
+    "escalation_factors_2024_to_2026": {
+      "general_cpi_proxy": 1.055,
+      "industrial_capex_proxy": 1.06,
+      "note": "Explicitly reconciles 2024 real USD literature ranges to BioLoop's 2026 real USD base year; every monetary input preserves source_value_2024_usd."
     },
-    "datacenter_waste_heat": {
-      "supply_temp_C": 60,
-      "return_temp_C": 40,
-      "heat_price_usd_per_mwh_th": {
-        "value": 5.0,
+    "confidence_level": "estimated",
+    "warning": "Screening-grade assumptions only. Unconfirmed revenue streams (tipping fees, digestate sales, RINs, 45Z, state LCFS/CFS) default to enabled_by_default=false.",
+    "standard_conditions": {
+      "mass_basis": "wet_metric_tonne (1,000 kg as-received wet mass)",
+      "short_ton_to_metric_tonne": 0.90718474,
+      "normal_cubic_meter_Nm3": "0 C (273.15 K), 101.325 kPa, dry gas",
+      "us_standard_cubic_foot_scf": "60 F (15.56 C), 14.696 psia (101.325 kPa), dry gas",
+      "ch4_hhv_mj_per_nm3_0c": 39.82,
+      "ch4_lhv_mj_per_nm3_0c": 35.8,
+      "ch4_hhv_mmbtu_per_nm3_0c": 0.037742,
+      "ch4_lhv_mmbtu_per_nm3_0c": 0.033932,
+      "mj_per_mmbtu": 1055.05585,
+      "nm3_0c_per_scf_60f": 0.026853,
+      "sm3_60f_per_scf_60f": 0.0283168466,
+      "scfm_per_mmscfd": 694.4444,
+      "gge_per_mmbtu_hhv": 8.77,
+      "rins_per_mmbtu_rng_hhv": 11.727
+    },
+    "reference_datacenter_waste_heat_loop": {
+      "is_reference_case_only": true,
+      "supply_temp_c": 60.0,
+      "max_return_temp_c": 40.0,
+      "heat_transfer_price_usd_per_mwh_th": {
+        "value": 5.275,
         "unit": "USD/MWh_th",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 5.0,
+        "escalation_factor_2024_to_2026": 1.055,
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "thermal_enthalpy",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
         "confidence_level": "estimated",
-        "source": "Analyst assumption (low-grade waste heat, negotiated)",
-        "low": 0,
-        "high": 15
+        "source": "Analyst assumption (negotiated waste-heat transfer tariff; $0 if co-owned).",
+        "low": 0.0,
+        "high": 15.825,
+        "source_low_2024_usd": 0.0,
+        "source_high_2024_usd": 15.0
       }
     },
     "finance": {
       "discount_rate": {
         "value": 0.08,
         "unit": "fraction/yr",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
         "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
+        "source": "Screening WACC assumption",
         "low": 0.06,
         "high": 0.12
       },
       "project_life_years": {
         "value": 20,
         "unit": "years",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
         "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
+        "source": "Standard AD/RNG asset life",
         "low": 15,
         "high": 25
       }
     }
   },
-  "scenario_A_onsite_biogas_and_rng_upgrading": {
-    "capex": {
-      "digester_system_usd_per_mwth_biogas": {
-        "value": 2800000,
-        "unit": "USD per MWth of raw-biogas energy (LHV)",
-        "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 1800000,
-        "high": 4500000,
-        "note": "Digester, gas handling, heat exchangers, controls. 1 MWth of methane (LHV 35.8 MJ/m3) ~ 2,400 m3 CH4/day."
-      },
-      "upgrading_usd_per_scfm_raw_biogas": {
-        "value": 6000,
-        "unit": "USD per SCFM raw-biogas inlet",
-        "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 3500,
-        "high": 9000,
-        "note": "Membrane/PSA/amine incl. cleanup (H2S/siloxane). Higher at small (<500 SCFM) scale."
-      },
-      "pipeline_interconnect_usd_fixed": {
-        "value": 1500000,
-        "unit": "USD per project",
-        "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 800000,
-        "high": 3500000,
-        "note": "Utility interconnect, gas quality monitoring, compression; excludes lateral pipeline"
-      },
-      "gas_lateral_to_grid_usd_per_km": {
-        "value": 400000,
-        "unit": "USD/km",
-        "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 200000,
-        "high": 900000
-      }
-    },
-    "opex": {
-      "annual_opex_pct_of_capex": {
-        "value": 7.0,
-        "unit": "% of total CAPEX per year",
-        "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 5.0,
-        "high": 10.0
-      },
-      "parasitic_electricity_digester_kwh_per_m3_biogas": {
-        "value": 0.06,
-        "unit": "kWh_e/m3 raw biogas",
-        "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 0.03,
-        "high": 0.1
-      },
-      "parasitic_electricity_upgrading_kwh_per_m3_biogas": {
-        "value": 0.28,
-        "unit": "kWh_e/m3 raw biogas",
-        "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 0.2,
-        "high": 0.4
-      },
-      "electricity_price_usd_per_kwh": {
-        "value": 0.08,
-        "unit": "USD/kWh_e",
-        "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 0.05,
-        "high": 0.15
-      }
-    },
-    "revenue": {
-      "rng_commodity_price_usd_per_mmbtu": {
-        "value": 3.5,
-        "unit": "USD/MMBtu",
-        "confidence_level": "estimated",
-        "source": "Henry Hub-linked wholesale gas, analyst assumption",
-        "low": 2.5,
-        "high": 6.0
-      },
-      "rin_d3_price_usd_per_rin": {
-        "value": 2.3,
-        "unit": "USD/RIN",
-        "confidence_level": "estimated",
-        "source": "EPA EMTS / market reports 2024 range (volatile)",
-        "low": 1.5,
-        "high": 3.0
-      },
-      "rin_d5_price_usd_per_rin": {
-        "value": 1.1,
-        "unit": "USD/RIN",
-        "confidence_level": "estimated",
-        "source": "EPA EMTS / market reports 2024 range (volatile)",
-        "low": 0.7,
-        "high": 1.5
-      },
-      "rins_per_mmbtu": {
-        "value": 11.727,
-        "unit": "RIN/MMBtu RNG",
-        "confidence_level": "estimated",
-        "source": "EPA RFS equivalence value for CNG/LNG from biogas"
-      },
-      "rin_pathway_note": "D3 (cellulosic) for qualifying digester/landfill RNG; D5 (advanced) for non-cellulosic pathways. Use one, not both.",
-      "ira_45z_clean_fuel_production_credit": {
-        "base_credit_usd_per_gge": {
-          "value": 1.0,
-          "unit": "USD per gasoline-gallon-equivalent at emissions factor 1.0 (PWA wage multiplier met)",
-          "confidence_level": "estimated",
-          "source": "IRC section 45Z (as amended 2025); Treasury guidance - verify current status",
-          "low": 0.2,
-          "high": 1.0
-        },
-        "assumed_emissions_factor": {
-          "value": 0.8,
-          "unit": "dimensionless (0 .. 1)",
-          "confidence_level": "estimated",
-          "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-          "low": 0.0,
-          "high": 1.0,
-          "note": "Depends on CI from 45ZCF-GREET; credit scales with (50-CI)/50, capped by statute"
-        },
-        "usd_per_mmbtu_effective": {
-          "value": 7.0,
-          "unit": "USD/MMBtu",
-          "confidence_level": "estimated",
-          "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-          "low": 0.0,
-          "high": 8.77,
-          "note": "= 1.00 * 8.77 gge/MMBtu * 0.8; verify no stacking limits with other credits (e.g., ITC)"
-        }
-      },
-      "state_clean_fuel_credits": "See us_state_biogas_policy.json -> clean_fuel_credit_usd_per_mmbtu",
-      "digestate_liquid_usd_per_ton": {
-        "value": 3.0,
-        "unit": "USD/ton wet",
-        "confidence_level": "estimated",
-        "source": "Nutrient value at farm gate; USDA/university fertilizer-value studies (analyst synthesis)",
-        "low": 0,
-        "high": 8
-      },
-      "digestate_solid_fiber_usd_per_ton": {
-        "value": 15.0,
-        "unit": "USD/ton wet",
-        "confidence_level": "estimated",
-        "source": "Bedding/compost market",
-        "low": 5,
-        "high": 30
-      },
-      "digestate_solid_fraction": {
-        "value": 0.2,
-        "unit": "fraction of digestate mass",
-        "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 0.1,
-        "high": 0.35
-      }
-    }
-  },
-  "scenario_B_raw_biogas_to_external_upgrader": {
-    "capex": {
-      "digester_system_usd_per_mwth_biogas": {
-        "value": 2800000,
-        "unit": "USD per MWth of raw-biogas energy (LHV)",
-        "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 1800000,
-        "high": 4500000,
-        "note": "Same as scenario A digester; NO on-site upgrading capex"
-      },
-      "gas_cleanup_light_usd_per_scfm": {
-        "value": 900,
-        "unit": "USD per SCFM",
-        "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 500,
-        "high": 1500,
-        "note": "Dehydration + H2S removal + blower for pipeline transfer"
-      },
-      "raw_biogas_pipeline_usd_per_km": {
-        "value": 250000,
-        "unit": "USD/km",
-        "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 120000,
-        "high": 600000,
-        "note": "Low-pressure HDPE, trenching; terrain dependent"
-      }
-    },
-    "opex": {
-      "annual_opex_pct_of_capex": {
-        "value": 6.0,
-        "unit": "% of CAPEX per year",
-        "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 4.0,
-        "high": 9.0
-      },
-      "transfer_blower_kwh_per_m3_biogas": {
-        "value": 0.05,
-        "unit": "kWh_e/m3 raw biogas",
-        "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 0.02,
-        "high": 0.1
-      }
-    },
-    "revenue": {
-      "raw_biogas_transfer_price_usd_per_mmbtu": {
-        "value": 8.0,
-        "unit": "USD/MMBtu raw biogas (CH4 energy basis)",
-        "confidence_level": "estimated",
-        "source": "Negotiated; upgrader keeps RIN/credits and pays a share. Analyst assumption",
-        "low": 4.0,
-        "high": 12.0
-      },
-      "digestate_liquid_usd_per_ton": {
-        "value": 3.0,
-        "unit": "USD/ton wet",
-        "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 0,
-        "high": 8
-      }
-    },
-    "max_pipeline_distance_km": {
-      "value": 15,
-      "unit": "km",
+  "feedstock_acquisition_and_logistics": {
+    "at_gate_feedstock_purchase_price_usd_per_wet_tonne": {
+      "value": 0.0,
+      "unit": "USD/wet_metric_tonne",
+      "currency": "USD",
+      "base_year": 2026,
+      "source_value_2024_usd": 0.0,
+      "escalation_factor_2024_to_2026": 1.0,
+      "mass_basis": "wet_metric_tonne",
+      "gas_condition_basis": "not_applicable",
+      "heating_value_basis": "not_applicable",
+      "enabled_by_default": true,
+      "confirmation_status": "confirmed_zero_at_gate_waste_price_assumption",
       "confidence_level": "estimated",
-      "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-      "low": 5,
-      "high": 30,
-      "note": "Beyond this, trucked CNG/virtual pipeline or on-site upgrading usually wins"
-    }
-  },
-  "logistics": {
-    "trucking_cost_usd_per_ton_km": {
-      "value": 0.12,
-      "unit": "USD/ton-km",
-      "confidence_level": "estimated",
-      "source": "ATRI operational cost reports / USDA AMS truck rate reports (analyst synthesis)",
-      "low": 0.07,
-      "high": 0.2
+      "source": "Confirmed BioLoop baseline convention: organic waste is not purchased at the generator gate ($0/t), kept strictly separate from hauling, handling, and disposal.",
+      "low": 0.0,
+      "high": 0.0,
+      "source_low_2024_usd": 0.0,
+      "source_high_2024_usd": 0.0
     },
-    "loading_fixed_cost_usd_per_ton": {
-      "value": 3.0,
-      "unit": "USD/ton",
+    "trucking_hauling_cost_usd_per_wet_tonne_km": {
+      "value": 0.1393,
+      "unit": "USD/(wet_metric_tonne*km)",
+      "currency": "USD",
+      "base_year": 2026,
+      "source_value_2024_usd": 0.132,
+      "escalation_factor_2024_to_2026": 1.055,
+      "mass_basis": "wet_metric_tonne",
+      "gas_condition_basis": "not_applicable",
+      "heating_value_basis": "not_applicable",
+      "enabled_by_default": true,
+      "confirmation_status": "estimated_screening_default",
       "confidence_level": "estimated",
-      "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-      "low": 1.0,
-      "high": 6.0
+      "source": "ATRI operational cost reports / USDA AMS truck rates (~$0.12/short_ton-km = $0.132/metric_tonne-km in 2024 USD, escalated to 2026).",
+      "low": 0.0812,
+      "high": 0.2321,
+      "source_low_2024_usd": 0.077,
+      "source_high_2024_usd": 0.22
+    },
+    "loading_and_receiving_handling_cost_usd_per_wet_tonne": {
+      "value": 3.492,
+      "unit": "USD/wet_metric_tonne",
+      "currency": "USD",
+      "base_year": 2026,
+      "source_value_2024_usd": 3.31,
+      "escalation_factor_2024_to_2026": 1.055,
+      "mass_basis": "wet_metric_tonne",
+      "gas_condition_basis": "not_applicable",
+      "heating_value_basis": "not_applicable",
+      "enabled_by_default": true,
+      "confirmation_status": "estimated_screening_default",
+      "confidence_level": "estimated",
+      "source": "Analyst synthesis (~$3/short ton = $3.31/metric tonne in 2024 USD; excludes heavy depackaging).",
+      "low": 1.1605,
+      "high": 6.9736,
+      "source_low_2024_usd": 1.1,
+      "source_high_2024_usd": 6.61
+    },
+    "digestate_disposal_or_land_application_cost_usd_per_wet_tonne": {
+      "value": 5.275,
+      "unit": "USD/wet_metric_tonne_digestate",
+      "currency": "USD",
+      "base_year": 2026,
+      "source_value_2024_usd": 5.0,
+      "escalation_factor_2024_to_2026": 1.055,
+      "mass_basis": "wet_metric_tonne",
+      "gas_condition_basis": "not_applicable",
+      "heating_value_basis": "not_applicable",
+      "enabled_by_default": true,
+      "confirmation_status": "estimated_screening_default",
+      "confidence_level": "estimated",
+      "source": "Conservative default handling/land-application cost when no confirmed digestate buyer exists.",
+      "low": 0.0,
+      "high": 21.1,
+      "source_low_2024_usd": 0.0,
+      "source_high_2024_usd": 20.0
     },
     "max_economical_haul_radius_km_default": {
       "value": 50,
       "unit": "km",
+      "mass_basis": "not_applicable",
+      "gas_condition_basis": "not_applicable",
+      "heating_value_basis": "not_applicable",
+      "enabled_by_default": true,
+      "confirmation_status": "estimated_screening_default",
       "confidence_level": "estimated",
-      "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
+      "source": "Screening heuristic (route km)",
       "low": 20,
       "high": 100
     },
@@ -306,112 +173,662 @@
       "dairy_manure": {
         "value": 15,
         "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
         "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
         "low": 5,
         "high": 30,
-        "note": "Low energy density (~20 m3 CH4/t); mostly on-site/adjacent"
+        "note": "Low energy density; typically on-site/adjacent"
       },
       "swine_manure": {
         "value": 10,
         "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
         "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
         "low": 3,
         "high": 20,
-        "note": "Very dilute"
+        "note": "Very dilute slurry"
       },
       "beef_cattle_manure": {
         "value": 25,
         "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
         "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
         "low": 10,
         "high": 40
       },
       "poultry_manure": {
         "value": 40,
         "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
         "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
         "low": 15,
         "high": 70
       },
-      "dairy_processing_waste": {
+      "dairy_processing_residuals_proxy": {
         "value": 80,
         "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
         "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
         "low": 30,
         "high": 150
       },
-      "meat_processing_waste": {
+      "meat_poultry_processing_residuals_proxy": {
         "value": 100,
         "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
         "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
         "low": 40,
         "high": 200
       },
-      "brewery_waste": {
+      "seafood_processing_residuals_proxy": {
+        "value": 80,
+        "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 30,
+        "high": 150
+      },
+      "fruit_veg_processing_residuals_proxy": {
         "value": 60,
         "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
         "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
         "low": 25,
         "high": 120
       },
-      "fruit_veg_waste": {
+      "brewery_residuals_proxy": {
         "value": 60,
         "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
         "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
         "low": 25,
         "high": 120
       },
-      "food_processing_residuals": {
+      "winery_residuals_proxy": {
+        "value": 60,
+        "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 25,
+        "high": 120
+      },
+      "distillery_stillage_proxy": {
+        "value": 60,
+        "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 25,
+        "high": 120
+      },
+      "bakery_grain_residuals_proxy": {
         "value": 100,
         "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
         "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
         "low": 40,
         "high": 200
       },
-      "beverage_residuals": {
+      "fats_oils_refining_residuals_proxy": {
+        "value": 150,
+        "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 60,
+        "high": 250
+      },
+      "sugar_confectionery_residuals_proxy": {
+        "value": 80,
+        "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 30,
+        "high": 150
+      },
+      "mixed_prepared_food_residuals_proxy": {
+        "value": 100,
+        "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 40,
+        "high": 200
+      },
+      "municipal_source_separated_organics_proxy": {
         "value": 60,
         "unit": "km",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
         "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 25,
-        "high": 120
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 20,
+        "high": 100
+      }
+    }
+  },
+  "scenario_A_onsite_biogas_and_rng_upgrading": {
+    "enabled_by_default": true,
+    "capex": {
+      "digester_system_usd_per_mwth_biogas_lhv": {
+        "value": 2968000.0,
+        "unit": "USD/MWth_raw_biogas_LHV",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 2800000,
+        "escalation_factor_2024_to_2026": 1.06,
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "Nm3_at_0C_101.325kPa_dry",
+        "heating_value_basis": "LHV",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 1908000.0,
+        "high": 4770000.0,
+        "source_low_2024_usd": 1800000,
+        "source_high_2024_usd": 4500000,
+        "note": "Digester tanks, mixing, gas handling, heat exchangers, controls. 1 MWth LHV CH4 = 2,413 Nm3 CH4/day."
+      },
+      "upgrading_usd_per_scfm_raw_biogas": {
+        "value": 6360.0,
+        "unit": "USD/SCFM_raw_biogas_inlet",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 6000,
+        "escalation_factor_2024_to_2026": 1.06,
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "scf_at_60F_14.696psia_dry",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 3710.0,
+        "high": 9540.0,
+        "source_low_2024_usd": 3500,
+        "source_high_2024_usd": 9000,
+        "note": "Membrane/PSA/amine + H2S/siloxane cleanup. Unit cost rises steeply below 500 SCFM."
+      },
+      "pipeline_interconnect_usd_fixed": {
+        "value": 1590000.0,
+        "unit": "USD/project",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 1500000,
+        "escalation_factor_2024_to_2026": 1.06,
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 848000.0,
+        "high": 3710000.0,
+        "source_low_2024_usd": 800000,
+        "source_high_2024_usd": 3500000,
+        "note": "Utility interconnect, gas quality monitoring, compression; excludes lateral pipeline."
+      },
+      "gas_lateral_to_grid_usd_per_km": {
+        "value": 424000.0,
+        "unit": "USD/km",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 400000,
+        "escalation_factor_2024_to_2026": 1.06,
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 212000.0,
+        "high": 954000.0,
+        "source_low_2024_usd": 200000,
+        "source_high_2024_usd": 900000
       }
     },
-    "tipping_fee_revenue": {
-      "capture_fraction_of_state_landfill_fee": {
-        "value": 0.6,
-        "unit": "fraction of avg_landfill_tipping_fee_usd_per_ton",
+    "opex": {
+      "non_energy_fixed_om_pct_of_capex": {
+        "value": 4.0,
+        "unit": "% of total CAPEX/year",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
         "confidence_level": "estimated",
-        "source": "Digester gate fees for food-industry residuals typically below landfill rates",
+        "source": "Decomposed fixed O&M (excluding electricity & fuel) to prevent double-counting with parasitic power.",
+        "low": 2.5,
+        "high": 6.0,
+        "includes": [
+          "plant_operating_labor",
+          "routine_mechanical_and_electrical_maintenance",
+          "upgrading_media_and_membrane_replacement_reserve",
+          "insurance_permitting_and_site_admin"
+        ],
+        "excludes": [
+          "parasitic_electricity (modeled separately below)",
+          "auxiliary_heating_fuel",
+          "feedstock_hauling_and_handling",
+          "digestate_hauling_or_disposal"
+        ],
+        "double_counting_guard": "DO NOT add a separate plant-labor line item on top of non_energy_fixed_om_pct_of_capex; DO add parasitic_electricity."
+      },
+      "parasitic_electricity_digester_kwh_per_nm3_raw_biogas": {
+        "value": 0.06,
+        "unit": "kWh_e/Nm3_raw_biogas",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "Nm3_at_0C_101.325kPa_dry",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 0.03,
+        "high": 0.1,
+        "accounting_rule": "additive_to_non_energy_fixed_om_pct_of_capex"
+      },
+      "parasitic_electricity_upgrading_kwh_per_nm3_raw_biogas": {
+        "value": 0.28,
+        "unit": "kWh_e/Nm3_raw_biogas",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "Nm3_at_0C_101.325kPa_dry",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 0.2,
+        "high": 0.4,
+        "accounting_rule": "additive_to_non_energy_fixed_om_pct_of_capex"
+      },
+      "electricity_price_usd_per_kwh": {
+        "value": 0.0844,
+        "unit": "USD/kWh_e",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 0.08,
+        "escalation_factor_2024_to_2026": 1.055,
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "EIA industrial electricity average range (2024 USD escalated to 2026).",
+        "low": 0.0527,
+        "high": 0.1582,
+        "source_low_2024_usd": 0.05,
+        "source_high_2024_usd": 0.15
+      }
+    },
+    "base_revenue_enabled_by_default": {
+      "rng_commodity_price_usd_per_mmbtu_hhv": {
+        "value": 3.6925,
+        "unit": "USD/MMBtu_HHV",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 3.5,
+        "escalation_factor_2024_to_2026": 1.055,
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "scf_at_60F_14.696psia_dry",
+        "heating_value_basis": "HHV",
+        "enabled_by_default": true,
+        "confirmation_status": "base_commodity_screening_assumption",
+        "confidence_level": "estimated",
+        "source": "Henry Hub-linked wholesale natural gas commodity reference.",
+        "low": 2.6375,
+        "high": 6.33,
+        "source_low_2024_usd": 2.5,
+        "source_high_2024_usd": 6.0
+      }
+    },
+    "unconfirmed_upside_revenues_disabled_by_default": {
+      "tipping_fee_capture_fraction_of_state_landfill_fee": {
+        "value": 0.6,
+        "unit": "fraction of state avg_landfill_tipping_fee_usd_per_metric_tonne",
+        "mass_basis": "wet_metric_tonne",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": false,
+        "confirmation_status": "unconfirmed_requires_local_contract_evidence",
+        "confidence_level": "estimated",
+        "source": "Illustrative gate-fee capture for food-industry residuals only (manure = $0); disabled by default until evidenced.",
         "low": 0.3,
         "high": 0.9
       },
-      "applies_to_feedstocks": [
-        "dairy_processing_waste",
-        "meat_processing_waste",
-        "brewery_waste",
-        "fruit_veg_waste",
-        "food_processing_residuals",
-        "beverage_residuals"
-      ],
-      "manure_tipping_fee_usd_per_ton": {
-        "value": 0.0,
-        "unit": "USD/ton",
+      "digestate_liquid_sale_price_usd_per_wet_tonne": {
+        "value": 3.492,
+        "unit": "USD/wet_metric_tonne",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 3.31,
+        "escalation_factor_2024_to_2026": 1.055,
+        "mass_basis": "wet_metric_tonne",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": false,
+        "confirmation_status": "unconfirmed_requires_offtake_agreement",
         "confidence_level": "estimated",
-        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG project cost reports) and vendor-quoted ranges; NOT a citation of a single study - replace with project quotes",
-        "low": 0,
-        "high": 0,
-        "note": "Manure normally carries no gate fee"
+        "source": "Illustrative nutrient value; disabled by default (use disposal cost in logistics unless buyer verified).",
+        "low": 0.0,
+        "high": 9.3051,
+        "source_low_2024_usd": 0.0,
+        "source_high_2024_usd": 8.82
+      },
+      "digestate_solid_fiber_sale_price_usd_per_wet_tonne": {
+        "value": 17.4392,
+        "unit": "USD/wet_metric_tonne",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 16.53,
+        "escalation_factor_2024_to_2026": 1.055,
+        "mass_basis": "wet_metric_tonne",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": false,
+        "confirmation_status": "unconfirmed_requires_offtake_agreement",
+        "confidence_level": "estimated",
+        "source": "Illustrative bedding/compost value; disabled by default.",
+        "low": 5.813,
+        "high": 34.8888,
+        "source_low_2024_usd": 5.51,
+        "source_high_2024_usd": 33.07
+      },
+      "digestate_solid_fraction": {
+        "value": 0.2,
+        "unit": "fraction of wet digestate mass",
+        "mass_basis": "wet_metric_tonne",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": false,
+        "confirmation_status": "unconfirmed_requires_offtake_agreement",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 0.1,
+        "high": 0.35
+      },
+      "rin_d3_price_usd_per_rin": {
+        "value": 2.4265,
+        "unit": "USD/RIN",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 2.3,
+        "escalation_factor_2024_to_2026": 1.055,
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "HHV",
+        "enabled_by_default": false,
+        "confirmation_status": "unconfirmed_requires_epa_rfs_pathway",
+        "confidence_level": "estimated",
+        "source": "EPA EMTS D3 cellulosic RIN illustrative range (volatile); mutually exclusive with D5.",
+        "low": 1.5825,
+        "high": 3.165,
+        "source_low_2024_usd": 1.5,
+        "source_high_2024_usd": 3.0
+      },
+      "rin_d5_price_usd_per_rin": {
+        "value": 1.1605,
+        "unit": "USD/RIN",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 1.1,
+        "escalation_factor_2024_to_2026": 1.055,
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "HHV",
+        "enabled_by_default": false,
+        "confirmation_status": "unconfirmed_requires_epa_rfs_pathway",
+        "confidence_level": "estimated",
+        "source": "EPA EMTS D5 advanced biofuel RIN illustrative range (volatile); mutually exclusive with D3.",
+        "low": 0.7385,
+        "high": 1.5825,
+        "source_low_2024_usd": 0.7,
+        "source_high_2024_usd": 1.5
+      },
+      "ira_45z_clean_fuel_production_credit_usd_per_mmbtu_hhv": {
+        "value": 7.0,
+        "unit": "USD/MMBtu_HHV",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 7.0,
+        "escalation_factor_2024_to_2026": 1.0,
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "HHV",
+        "enabled_by_default": false,
+        "confirmation_status": "unconfirmed_requires_45zcf_greet_ci_and_statutory_check",
+        "confidence_level": "estimated",
+        "source": "IRC § 45Z illustrative effective credit ($1.00/GGE * 8.77 GGE/MMBtu * 0.8 emissions factor); statutory expiration/amendments and prevailing-wage rules must be verified.",
+        "low": 0.0,
+        "high": 8.77,
+        "source_low_2024_usd": 0.0,
+        "source_high_2024_usd": 8.77
+      },
+      "state_clean_fuel_credits": {
+        "enabled_by_default": false,
+        "confirmation_status": "unconfirmed_requires_certified_state_pathway",
+        "reference": "us_state_biogas_policy.json -> clean_fuel_standard_program.illustrative_*_usd_per_mmbtu_hhv"
       }
+    }
+  },
+  "scenario_B_raw_biogas_to_external_upgrader": {
+    "enabled_by_default": false,
+    "requires_confirmed_offtake_basis": true,
+    "gating_rule": "Scenario B CANNOT be enabled solely from proximity to an LMOP/AgSTAR upgrader lead. Requires either upgrader.scenario_b_eligible == true (operating + confirmed third-party acceptance + verified spare capacity) or an explicit user-supplied bilateral raw-biogas offtake term sheet.",
+    "capex": {
+      "digester_system_usd_per_mwth_biogas_lhv": {
+        "value": 2968000.0,
+        "unit": "USD/MWth_raw_biogas_LHV",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 2800000,
+        "escalation_factor_2024_to_2026": 1.06,
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "Nm3_at_0C_101.325kPa_dry",
+        "heating_value_basis": "LHV",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 1908000.0,
+        "high": 4770000.0,
+        "source_low_2024_usd": 1800000,
+        "source_high_2024_usd": 4500000,
+        "note": "Digester only; excludes on-site RNG upgrading."
+      },
+      "gas_cleanup_light_usd_per_scfm": {
+        "value": 954.0,
+        "unit": "USD/SCFM_raw_biogas",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 900,
+        "escalation_factor_2024_to_2026": 1.06,
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "scf_at_60F_14.696psia_dry",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 530.0,
+        "high": 1590.0,
+        "source_low_2024_usd": 500,
+        "source_high_2024_usd": 1500,
+        "note": "Dehydration + H2S scrubbing + transfer blower."
+      },
+      "raw_biogas_pipeline_usd_per_km": {
+        "value": 265000.0,
+        "unit": "USD/km",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 250000,
+        "escalation_factor_2024_to_2026": 1.06,
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 127200.0,
+        "high": 636000.0,
+        "source_low_2024_usd": 120000,
+        "source_high_2024_usd": 600000,
+        "note": "Low-pressure HDPE pipeline; right-of-way and terrain dependent."
+      }
+    },
+    "opex": {
+      "non_energy_fixed_om_pct_of_capex": {
+        "value": 3.5,
+        "unit": "% of total CAPEX/year",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "not_applicable",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Decomposed fixed O&M (includes labor/maintenance/insurance; excludes transfer blower electricity).",
+        "low": 2.0,
+        "high": 5.5,
+        "includes": [
+          "plant_operating_labor",
+          "routine_maintenance",
+          "insurance_and_admin"
+        ],
+        "excludes": [
+          "transfer_blower_electricity",
+          "feedstock_hauling",
+          "digestate_disposal"
+        ]
+      },
+      "transfer_blower_kwh_per_nm3_raw_biogas": {
+        "value": 0.05,
+        "unit": "kWh_e/Nm3_raw_biogas",
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "Nm3_at_0C_101.325kPa_dry",
+        "heating_value_basis": "not_applicable",
+        "enabled_by_default": true,
+        "confirmation_status": "estimated_screening_default",
+        "confidence_level": "estimated",
+        "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+        "low": 0.02,
+        "high": 0.1,
+        "accounting_rule": "additive_to_non_energy_fixed_om_pct_of_capex"
+      }
+    },
+    "revenue": {
+      "raw_biogas_transfer_price_usd_per_mmbtu_hhv": {
+        "value": 8.44,
+        "unit": "USD/MMBtu_HHV_raw_biogas_CH4_basis",
+        "currency": "USD",
+        "base_year": 2026,
+        "source_value_2024_usd": 8.0,
+        "escalation_factor_2024_to_2026": 1.055,
+        "mass_basis": "not_applicable",
+        "gas_condition_basis": "scf_at_60F_14.696psia_dry",
+        "heating_value_basis": "HHV",
+        "enabled_by_default": false,
+        "confirmation_status": "unconfirmed_requires_bilateral_offtake_contract",
+        "confidence_level": "estimated",
+        "source": "Illustrative negotiated transfer price (upgrader retains environmental credits); gated on confirmed offtake basis.",
+        "low": 4.22,
+        "high": 12.66,
+        "source_low_2024_usd": 4.0,
+        "source_high_2024_usd": 12.0
+      }
+    },
+    "max_pipeline_distance_km": {
+      "value": 15,
+      "unit": "km",
+      "mass_basis": "not_applicable",
+      "gas_condition_basis": "not_applicable",
+      "heating_value_basis": "not_applicable",
+      "enabled_by_default": true,
+      "confirmation_status": "estimated_screening_default",
+      "confidence_level": "estimated",
+      "source": "Analyst synthesis of published ranges (EPA AgSTAR Project Development Handbook; public RNG cost studies) and vendor-quoted ranges (2024 real USD escalated to 2026 real USD); replace with project quotes.",
+      "low": 5,
+      "high": 30,
+      "note": "Screening heuristic (route km)"
     }
   }
 }

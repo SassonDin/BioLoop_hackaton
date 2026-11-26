@@ -8,6 +8,8 @@ const paths = {
   buildings: 'M3 21V10h6v11M9 21V4h8v17M17 21v-9h4v9M2 21h20M12 8h2m-2 4h2m-2 4h2',
   wind: 'M3 8h13a2 2 0 1 0-2-2M3 12h17a2 2 0 1 1-2 2M3 16h9a2 2 0 1 1-2 2',
   plant: 'M12 21v-9M12 14C5 14 3 10 3 5c5 0 9 3 9 9zM12 12c0-5 4-8 9-8 0 5-3 8-9 8z',
+  sun: 'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0z',
+  slope: 'M3 19h18V6L3 19zm6 0a6 6 0 0 0-1.5-4',
 };
 
 export function icon(name) {
